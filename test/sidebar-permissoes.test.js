@@ -91,12 +91,16 @@ test("servidor valida acesso direto às páginas e APIs, preservando o perfil Su
   }
   assert.equal((await consultar("/dashboard_proc_geral.html", "Administrador")).status, 200);
   assert.equal((await consultar("/dashboard-processos/processos", "Administrador")).status, 200);
+  assert.equal((await consultar("/preditiva/1", "Administrador")).status, 200);
+  assert.equal((await consultar("/preditiva/1", "Operador")).status, 200);
   for (const rota of ["/dashboard_proc_geral.html", "/cadastro_mineradora.html", "/visualizacao_usuarios.html", "/cadastro.html"]) {
     assert.equal((await consultar(rota, "Operador")).headers.get("location"), "/selecao_torre.html");
   }
   for (const rota of ["/dashboard-processos/processos", "/dashboard/visao-executiva"]) {
     assert.equal((await consultar(rota, "Operador")).status, 403);
   }
+  assert.equal((await consultar("/preditiva/1")).status, 401);
+  assert.equal((await consultar("/preditiva/1", "Suporte")).status, 403);
   assert.equal((await consultar("/dashboard/mineradoras")).status, 401);
   assert.equal((await consultar("/dashboard_proc_geral.html")).headers.get("location"), "/login.html");
   assert.equal((await consultar("/dashboard-suporte.html", "Suporte")).status, 200);
