@@ -4,7 +4,7 @@ const {
   paginateListObjectsV2,
 } = require("@aws-sdk/client-s3");
 
-const PREFIXO_PADRAO = "ouro/dashboard_suporte/";
+const PREFIXO_PADRAO = "ouro/";
 const LIMITE_HISTORICO = 20;
 
 class ErroConfiguracao extends Error {
