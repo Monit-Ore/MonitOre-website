@@ -38,18 +38,18 @@ class ErroLeituraS3 extends Error {
 }
 
 function obterPrefixo() {
-  const prefixo = process.env.S3_PREFIX || PREFIXO_PADRAO;
+  const prefixo = process.env.GOLD_S3_PREFIXO || PREFIXO_PADRAO;
   return prefixo.endsWith("/") ? prefixo : prefixo + "/";
 }
 
 // Etapa 1: conferir se o servidor tem as variáveis mínimas para acessar o S3.
 function lerConfiguracao() {
-  const bucket = process.env.S3_BUCKET_NAME;
+  const bucket = process.env.GOLD_S3_BUCKET;
   const region = process.env.AWS_REGION;
 
   if (!bucket || !region) {
     throw new ErroConfiguracao(
-      "Configuração AWS incompleta. Defina AWS_REGION e S3_BUCKET_NAME no ambiente do servidor."
+      "Configuração AWS incompleta. Defina AWS_REGION e GOLD_S3_BUCKET no ambiente do servidor."
     );
   }
 

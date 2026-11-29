@@ -130,7 +130,7 @@ async function obterDadosPreditiva(req, res) {
     var limiteDefasagemSegundos = Math.max(3 * intervaloSegundos, 180);
     var dadosDefasados = idadeTelemetriaSegundos > limiteDefasagemSegundos;
 
-    var statusOperacionalAtivo = (torre.status_operacional || "").toLowerCase() === "ativo";
+    var statusOperacionalAtivo = String(torre.status_operacional || "").trim().toLowerCase() === "ativo";
     var torreOnline = statusOperacionalAtivo && !dadosDefasados;
 
     // 8. Geração de previsões e faixas preditivas (CPU, RAM, DISCO)

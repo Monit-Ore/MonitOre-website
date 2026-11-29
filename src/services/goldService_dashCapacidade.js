@@ -10,8 +10,8 @@ function configuracaoGold() {
   return {
     fonte: process.env.GOLD_FONTE || "s3",
     pasta: process.env.GOLD_PASTA_LOCAL,
-    bucket: process.env.GOLD_S3_BUCKET || "monitore-ouro-2026",
-    prefixo: (process.env.GOLD_S3_PREFIXO || "").replace(/^\/+|\/+$/g, ""),
+    bucket: process.env.GOLD_S3_BUCKET || "monitore2026",
+    prefixo: (process.env.GOLD_S3_PREFIXO || "ouro/").replace(/^\/+|\/+$/g, ""),
     regiao: process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION,
     fuso: process.env.GOLD_FUSO || "-03:00",
   };

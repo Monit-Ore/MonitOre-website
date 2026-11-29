@@ -1,8 +1,8 @@
 const { S3Client, GetObjectCommand } = require("@aws-sdk/client-s3");
 
-const BUCKET_NAME = process.env.S3_GOLD_BUCKET || "monitore-bronze-arthur";
+const BUCKET_NAME = process.env.GOLD_S3_BUCKET || "monitore2026";
 const REGION = process.env.S3_REGION || "us-east-1";
-const PREFIXO_GOLD = process.env.S3_PREFIX_GOLD || "gold/";
+const PREFIXO_GOLD = process.env.GOLD_S3_PREFIXO || "ouro/";
 
 const s3 = new S3Client({ region: REGION });
 

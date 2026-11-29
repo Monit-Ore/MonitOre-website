@@ -55,7 +55,9 @@ test("sidebar tem a ordem e os destinos por perfil, com nomes e IDs únicos", ()
 });
 
 test("todas as páginas abrangidas usam o menu compartilhado e validam a sessão", () => {
-  for (const nome of fs.readdirSync(path.join(raiz, "public")).filter((nome) => nome.endsWith(".html"))) {
+  for (const nome of fs.readdirSync(path.join(raiz, "public")).filter((nome) =>
+    nome.endsWith(".html") && !nome.startsWith(".")
+  )) {
     const html = fs.readFileSync(path.join(raiz, "public", nome), "utf8");
     if (!html.includes('class="menu_navegacao"') || nome === "dashboard-suporte.html") continue;
     assert.ok(html.includes("data-menu-compartilhado"), nome);
@@ -93,12 +95,16 @@ test("servidor valida acesso direto às páginas e APIs, preservando o perfil Su
   assert.equal((await consultar("/dashboard/capacidade", "Administrador")).status, 200);
   assert.equal((await consultar("/dashboard_proc_geral.html", "Administrador")).status, 200);
   assert.equal((await consultar("/dashboard-processos/processos", "Administrador")).status, 200);
-  for (const rota of ["/dashboard_proc_geral.html", "/cadastro_mineradora.html", "/visualizacao_usuarios.html", "/cadastro.html", "/dashboard_capacidade_tendencias.html"]) {
+  assert.equal((await consultar("/preditiva/1", "Administrador")).status, 200);
+  assert.equal((await consultar("/preditiva/1", "Operador")).status, 200);
+  for (const rota of ["/dashboard_proc_geral.html", "/cadastro_mineradora.html", "/visualizacao_usuarios.html", "/cadastro.html"]) {
     assert.equal((await consultar(rota, "Operador")).headers.get("location"), "/selecao_torre.html");
   }
   for (const rota of ["/dashboard-processos/processos", "/dashboard/visao-executiva", "/dashboard/capacidade"]) {
     assert.equal((await consultar(rota, "Operador")).status, 403);
   }
+  assert.equal((await consultar("/preditiva/1")).status, 401);
+  assert.equal((await consultar("/preditiva/1", "Suporte")).status, 403);
   assert.equal((await consultar("/dashboard/mineradoras")).status, 401);
   assert.equal((await consultar("/dashboard_proc_geral.html")).headers.get("location"), "/login.html");
   assert.equal((await consultar("/dashboard-suporte.html", "Suporte")).status, 200);

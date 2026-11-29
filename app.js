@@ -25,6 +25,7 @@ var usuariosRouter = require("./src/routes/usuarios");
 var torresRouter = require("./src/routes/torres");
 var empresaRouter = require("./src/routes/empresas");
 var dashboardCapacidadeRouter = require("./src/routes/dashboardCapacidade");
+var preditivaRouter = require("./src/routes/preditiva-isaac");
 
 var equipeRouter = require("./src/routes/equipe");
 var goldRouter = require("./src/routes/gold");
@@ -77,6 +78,7 @@ app.use("/torres", torresRouter);
 app.use("/empresas", empresaRouter);
 app.use("/dashboard", dashboardCapacidadeRouter);
 app.use("/dashboard-processos", dashboardProcessosRouter);
+app.use("/preditiva", preditivaRouter);
 
 app.use("/suporte", suporteRouter);
 app.use("/dashboard", dashboardRouter);

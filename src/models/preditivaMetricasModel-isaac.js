@@ -440,13 +440,13 @@ async function streamParaTextoComLimite(stream, limiteBytes) {
 }
 
 async function buscarObjetoS3(hostnameFormatado) {
-  var bucket = process.env.S3_BUCKET_OURO;
+  var bucket = process.env.GOLD_S3_BUCKET;
   if (!bucket) {
-    throw new ErroFonteIndisponivel("Variável S3_BUCKET_OURO não configurada para leitura do S3.");
+    throw new ErroFonteIndisponivel("Variável GOLD_S3_BUCKET não configurada para leitura do S3.");
   }
 
   // Padrão alinhado ao etl_pipeline.py: ouro/<HOSTNAME>/ultimas-24h.json
-  var prefixo = process.env.S3_PREFIXO_OURO || "ouro/";
+  var prefixo = process.env.GOLD_S3_PREFIXO || "ouro/";
   if (prefixo && !prefixo.endsWith("/")) prefixo += "/";
   var chave = `${prefixo}${hostnameFormatado}/ultimas-24h.json`;
   var regiao = process.env.AWS_REGION || "us-east-1";
@@ -546,7 +546,7 @@ async function buscarObjetoS3(hostnameFormatado) {
 }
 
 async function buscarObjetoLocal(hostnameFormatado) {
-  var pastaGold = process.env.PREDITIVA_PASTA_GOLD || path.join(__dirname, "../../fixtures-isaac/gold-dev");
+  var pastaGold = process.env.PREDITIVA_PASTA_GOLD || path.join(process.cwd(), "data/gold");
   var caminhoArquivo = path.join(pastaGold, hostnameFormatado, "ultimas-24h.json");
 
   if (!fs.existsSync(caminhoArquivo)) {
@@ -654,7 +654,7 @@ function obterMetadadosFonte(hostname) {
 
   return {
     tipo: modo,
-    bucket: modo === "s3" ? (process.env.S3_BUCKET_OURO || null) : null,
+    bucket: modo === "s3" ? (process.env.GOLD_S3_BUCKET || null) : null,
     pasta: modo === "local" ? (process.env.PREDITIVA_PASTA_GOLD || "./fixtures-isaac/gold-dev") : null,
     chave: null,
     etag: null,

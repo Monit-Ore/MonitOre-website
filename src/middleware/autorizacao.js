@@ -31,7 +31,7 @@ async function protegerAcesso(req, res, next) {
     .map((parte) => parte.replace(/[. ]+$/, ""))
     .join("/");
   const pagina = rota.endsWith(".html") && !publicas.has(rota);
-  const api = /^\/(usuarios|torres|empresas|suporte|dashboard|dashboard-processos)(\/|$)/.test(rota);
+  const api = /^\/(usuarios|torres|empresas|suporte|dashboard|dashboard-processos|preditiva)(\/|$)/.test(rota);
   if (!pagina && !api) return next();
   res.set("Cache-Control", "no-store");
   const negar = (status, mensagem, cargo) =>

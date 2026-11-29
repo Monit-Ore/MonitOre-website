@@ -21,7 +21,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 | `src/routes/suporte.js` | Define `GET /suporte/buscar` e chama o controller |
 | `src/controllers/suporteController.js` | Recebe a requisição, chama o model e traduz erros em status HTTP |
 | `src/models/suporteModel.js` | Fala com o S3: configura cliente, lista, lê, valida e compara capturas |
-| `.env.example` | Modelo das variáveis `AWS_REGION`, `S3_BUCKET_NAME`, `S3_PREFIX` e `AWS_PROFILE` |
+| `.env.example` | Modelo das variáveis `AWS_REGION`, `GOLD_S3_BUCKET`, `GOLD_S3_PREFIXO` e `AWS_PROFILE` |
 
 ### Navegador
 
@@ -79,7 +79,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 
 | Situação | Resposta da API | Mensagem no painel |
 |---|---|---|
-| Falta `AWS_REGION` ou `S3_BUCKET_NAME` | 500 | "O servidor não está configurado para acessar o S3." |
+| Falta `AWS_REGION` ou `GOLD_S3_BUCKET` | 500 | "O servidor não está configurado para acessar o S3." |
 | Nenhum JSON no prefixo | 404 | "Nenhuma captura de dashboard de suporte..." |
 | JSON inválido ou sem `metadados`/`indicadores` | 502 | "A captura mais recente no S3 não contém um JSON válido." |
 | Acesso negado ou bucket inexistente | 502 | Mensagem específica de leitura do S3 |
