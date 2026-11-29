@@ -790,6 +790,26 @@ dialog::backdrop {
     border-color: var(--dash-destaque);
 }
 
+.relatorio_mensagem {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 0.85rem;
+    color: #cfcfcf;
+}
+
+.relatorio_mensagem.erro {
+    color: #ff8a8a;
+}
+
+.relatorio_mensagem.info {
+    color: #ffd741;
+}
+
+#confirmarRelatorio:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 @media (max-width: 600px) {
     .modal_relatorio_corpo {
         grid-template-columns: 1fr;
