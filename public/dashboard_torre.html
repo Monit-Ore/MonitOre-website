@@ -7,6 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monit Ore | Dashboard da Torre</title>
   <script>
+
+    
       (function () {
         if (!window.matchMedia || !window.matchMedia("(width > 900px)").matches) return;
         var raiz = document.documentElement;
@@ -66,6 +68,10 @@
         <p class="texto_secundario">PC Industrial: <span id="host_pc">PC-TORRE_007</span> | Última atualização: <span id="ultimaAtualizacao">—</span></p>
         <p id="progressoDashboard" class="texto_secundario" role="status" aria-live="polite"></p>
       </div>
+      <button type="button" class="btn-dashboard-processos" id="btnDashboardProcessos">
+        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+        <span>Dashboard de Processos</span>
+      </button>
     </div>
 
     <!-- Cards de Métricas (CPU, RAM, Disco) -->
@@ -129,6 +135,8 @@
         </div>
       </div>
     </div>
+
+
 
     <!-- Meio da página: gráfico de desempenho (até 1 hora) + barras de alertas por componente -->
     <div class="container_meio">
@@ -386,6 +394,7 @@
           `/torres/${idTorre}/alertas-dia?fkEmpresa=${encodeURIComponent(fkEmpresa)}`,  // executa: `/torres/${idTorre}/alertas-dia?fkEmpresa=${encodeURIComponent(fkEmpresa)}`,.
         torre: (idTorre, fkEmpresa) => `/torres/${idTorre}?fkEmpresa=${fkEmpresa}`,  // executa: torre: (idTorre, fkEmpresa) => `/torres/${idTorre}?fkEmpresa=${fkEmpresa}`,.
         selecaoTorre: './selecao_torre.html',  // executa: selecaoTorre: './selecao_torre.html',.
+        dashboardProcessos: './dashboard-processos.html',  // abre a dashboard preditiva mantendo a torre selecionada.
         login: './login.html',  // executa: login: './login.html',.
         perfil: '/meu_perfil.html'  // executa: perfil: '/meu_perfil.html'.
       },  // fecha o bloco iniciado nas linhas anteriores.
@@ -513,6 +522,7 @@
       dataFimAlertas: document.getElementById('dataFimAlertas'),  // executa: dataFimAlertas: document.getElementById('dataFimAlertas'),.
       botaoAplicarPeriodo: document.getElementById('btnAplicarPeriodo'),  // [DASH FILTROS] botão do painel de alertas.
       botaoAplicarPeriodoHistorico: document.getElementById('btnAplicarPeriodoHistorico'),  // [DASH FILTROS] botão da tabela de histórico.
+      botaoDashboardProcessos: document.getElementById('btnDashboardProcessos'),  // navegação para a dashboard preditiva da mesma torre.
       canvasAlertasLimite: document.getElementById('graficoAlertasLimite'),  // executa: canvasAlertasLimite: document.getElementById('graficoAlertasLimite'),.
       kpiCpuAcima: document.getElementById('kpiCpuAcima'),  // executa: kpiCpuAcima: document.getElementById('kpiCpuAcima'),.
       kpiRamAcima: document.getElementById('kpiRamAcima'),  // executa: kpiRamAcima: document.getElementById('kpiRamAcima'),.
@@ -2152,6 +2162,18 @@
     // Liga todos os eventos de clique e os filtros do painel e da tabela.
     function configurarEventosDaPagina() {  // define configurarEventosDaPagina: registra os eventos dos filtros e botões.
       DOM.botaoMenu?.addEventListener('click', () => document.body.classList.toggle('menu-aberto'));  // usa a referência do elemento já capturada.
+
+      DOM.botaoDashboardProcessos?.addEventListener('click', () => {
+        const idTorre = sessionStorage.getItem(CONFIG.chavesSessao.idTorre);
+        if (!idTorre) {
+          alert('Nenhuma torre selecionada. Selecione uma torre para continuar.');
+          window.location.href = CONFIG.rotas.selecaoTorre;
+          return;
+        }
+
+        sessionStorage.setItem(CONFIG.chavesSessao.idTorre, idTorre);
+        window.location.href = CONFIG.rotas.dashboardProcessos;
+      });
 
       DOM.botaoSair?.addEventListener('click', () => {  // usa a referência do elemento já capturada.
         sessionStorage.clear();  // executa: sessionStorage.clear();.

@@ -546,7 +546,7 @@ async function buscarObjetoS3(hostnameFormatado) {
 }
 
 async function buscarObjetoLocal(hostnameFormatado) {
-  var pastaGold = process.env.PREDITIVA_PASTA_GOLD || path.join(__dirname, "../../fixtures-isaac/gold-dev");
+  var pastaGold = process.env.PREDITIVA_PASTA_GOLD || path.join(process.cwd(), "data/gold");
   var caminhoArquivo = path.join(pastaGold, hostnameFormatado, "ultimas-24h.json");
 
   if (!fs.existsSync(caminhoArquivo)) {

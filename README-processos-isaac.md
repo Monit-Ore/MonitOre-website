@@ -61,7 +61,7 @@ PC Industrial
   -> dashboard-processos.html renderiza KPIs, gráficos e processos
 ```
 
-Em desenvolvimento, o mesmo fluxo pode ser exercitado com fixtures locais em `fixtures-isaac/gold-dev/<HOSTNAME>/ultimas-24h.json`.
+Em desenvolvimento, a fonte local configurada para a dashboard é `data/gold/<HOSTNAME>/ultimas-24h.json`. As fixtures sintéticas em `fixtures-isaac/gold-dev/` não são carregadas por padrão; use-as somente se quiser testar explicitamente os cenários de demonstração.
 
 ## 1. Captura e produção da telemetria
 
@@ -351,7 +351,7 @@ Exemplo de `.env.dev`:
 APP_PORT=3333
 APP_HOST=localhost
 PREDITIVA_FONTE=local
-PREDITIVA_PASTA_GOLD=./fixtures-isaac/gold-dev
+PREDITIVA_PASTA_GOLD=./data/gold
 DB_HOST=localhost
 DB_PORT=3306
 DB_DATABASE=monitore
@@ -373,6 +373,8 @@ No modo local, o backend procura:
 ```text
 PREDITIVA_PASTA_GOLD/<HOSTNAME>/ultimas-24h.json
 ```
+
+Para a dashboard sair do estado “Aguardando Camada Gold”, coloque o JSON real da torre selecionada em `data/gold/<HOSTNAME>/ultimas-24h.json` (ou configure `PREDITIVA_PASTA_GOLD` para a pasta onde a ETL o publicar) e reinicie o servidor Node.js. O arquivo precisa conter registros válidos de `hardware`; sem eles, a API retorna `semDados` e a interface mantém os gráficos ocultos.
 
 No modo S3, procura:
 

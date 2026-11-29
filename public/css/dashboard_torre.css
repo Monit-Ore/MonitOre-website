@@ -126,7 +126,36 @@ body {  /* aplica o estilo ao elemento/seletor body. */
   width: 100%;  /* define width para este elemento. */
   border-radius: 5px;  /* define border-radius para este elemento. */
   align-items: center;  /* define align-items para este elemento. */
+  justify-content: space-between;
+  gap: 16px;
 }  /* fecha o bloco de estilo iniciado acima. */
+
+.btn-dashboard-processos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 11px 16px;
+  border: 1px solid var(--amarelo);
+  border-radius: 5px;
+  background-color: var(--amarelo);
+  color: #171717;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-dashboard-processos:hover {
+  background-color: var(--amarelo-hover);
+  transform: translateY(-1px);
+}
+
+.btn-dashboard-processos:focus-visible {
+  outline: 2px solid var(--branco);
+  outline-offset: 3px;
+}
 
 .container_1_dash img {  /* aplica o estilo ao elemento/seletor .container_1_dash img. */
   height: 80px;  /* define height para este elemento. */
@@ -739,6 +768,15 @@ th {  /* aplica o estilo ao elemento/seletor th. */
     width: auto;  /* define width para este elemento. */
     box-sizing: border-box;  /* define box-sizing para este elemento. */
   }  /* fecha o bloco de estilo iniciado acima. */
+
+  .container_1_dash {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .btn-dashboard-processos {
+    width: 100%;
+  }
 
   .tag_alerta .icone {  /* aplica o estilo ao elemento/seletor .tag_alerta .icone. */
     display: none;  /* define display para este elemento. */
