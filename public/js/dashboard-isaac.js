@@ -336,9 +336,6 @@ async function carregarDados() {
   const idUsuario = usuario.id || 1;
   const idTorre = estado.idTorre || sessionStorage.getItem("ID_TORRE_SELECIONADA") || 1;
 
-  const bannerDef = document.getElementById("banner_defasagem");
-  if (bannerDef) bannerDef.classList.add("oculto");
-
   exibirEstadoFeedback(
     "carregando",
     "Carregando dados preditivos...",
@@ -398,19 +395,6 @@ async function carregarDados() {
 
     ocultarEstadoFeedback();
     estado.dados = dados;
-
-    // Gerenciamento de telemetria defasada com exibição mantida dos últimos dados
-    if (dados.dadosDefasados && bannerDef) {
-      bannerDef.classList.remove("oculto");
-      const textoDef = document.getElementById("texto_defasagem");
-      if (textoDef) {
-        const horaStr = formatarHoraSp(dados.torre.ultimaTelemetria, false);
-        const minutosAtras = Math.max(1, Math.round((dados.idadeTelemetriaSegundos || 0) / 60));
-        textoDef.textContent = `Última telemetria recebida às ${horaStr} (há ${minutosAtras} min). Exibindo dados da última captura válida.`;
-      }
-    } else if (bannerDef) {
-      bannerDef.classList.add("oculto");
-    }
 
     renderizarTudo();
   } catch (erro) {
@@ -882,7 +866,7 @@ function renderizarGraficos(recurso) {
     plugins: [pluginReferenciaBeeling]
   });
 
-  // Sub-gráfico inferior de processos projetados
+  // Sub-gráfico inferior com o histórico de processos ativos
   const canvasProcessos = document.getElementById("graficoProcessosProjetados");
   if (!canvasProcessos) return;
 
@@ -892,8 +876,7 @@ function renderizarGraficos(recurso) {
   const resumoProc = document.getElementById("resumo_processos_proj");
   if (resumoProc && serieProc.length > 0) {
     const pAgora = serieProc[Math.min(idxAgora, serieProc.length - 1)] || 0;
-    const pFim = serieProc[serieProc.length - 1] || 0;
-    resumoProc.textContent = `${pAgora} agora → ${pFim} no histórico`;
+    resumoProc.textContent = `${pAgora} processos agora · ${serieProc.length} pontos históricos`;
   }
 
   // Eixo Y dinâmico para os processos
@@ -904,7 +887,7 @@ function renderizarGraficos(recurso) {
   chartProcessos = new Chart(canvasProcessos.getContext("2d"), {
     type: "line",
     data: {
-      labels: serie.labels,
+      labels: serie.labels.slice(0, serieProc.length),
       datasets: [
         {
           label: "Processos ativos",
@@ -984,7 +967,7 @@ function renderizarTabelaProcessos() {
   corpo.innerHTML = "";
 
   // Total de instâncias (soma dos grupos)
-  const totalInstancias = filtrados.reduce(function (soma, p) {
+  const totalInstancias = listaProcessos.reduce(function (soma, p) {
     return soma + (p.instancias || 0);
   }, 0);
 

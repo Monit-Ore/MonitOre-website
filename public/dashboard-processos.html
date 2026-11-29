@@ -147,15 +147,6 @@
         </button>
       </div>
 
-      <!-- Banner de Telemetria Defasada -->
-      <div id="banner_defasagem" class="banner_aviso_defasado oculto">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-        <div>
-          <strong>Telemetria defasada:</strong>
-          <span id="texto_defasagem">Última leitura recebida às --:--. Exibindo dados da última captura válida.</span>
-        </div>
-      </div>
-
       <div id="conteudo_dashboard">
       <!-- Estado Atual do PC Industrial -->
       <section class="secao_bloco">
@@ -273,7 +264,7 @@
         <div class="card_grafico_preditivo">
           <div id="banner_projecao_indisponivel" class="banner_projecao_indisponivel" style="display: none;">
             <i class="fa-solid fa-circle-info"></i>
-            <span id="texto_projecao_indisponivel">Histórico insuficiente para calcular a projeção (mínimo de 12 pontos necessários).</span>
+            <span id="texto_projecao_indisponivel">A projeção da torre selecionada requer pelo menos 12 pontos no histórico. Não são necessárias 12 torres.</span>
           </div>
 
           <div class="topo_grafico">
@@ -315,7 +306,7 @@
           <div class="bloco_subgrafico_processos">
             <div class="subgrafico_header">
               <span>PROCESSOS ATIVOS</span>
-              <span id="resumo_processos_proj">-- agora → -- projetados</span>
+              <span id="resumo_processos_proj">-- processos agora · -- pontos históricos</span>
             </div>
             <div class="canvas_processos_wrap">
               <canvas id="graficoProcessosProjetados"></canvas>
