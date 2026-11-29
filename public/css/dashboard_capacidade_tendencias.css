@@ -627,7 +627,7 @@ body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
 }
 
 :root { --gradiente-card: var(--dash-gradiente-card); }
-.header_dashboard { background: var(--dash-gradiente-cabecalho); border-color: #8b7100; border-inline-start: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); padding: 22px; }
+.header_dashboard { background: var(--dash-gradiente-cabecalho); border-color: var(--dash-borda-cabecalho); border-inline-start: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); padding: 22px; }
 .header_dashboard h1 { font-size: var(--dash-fonte-titulo); }
 .header_dashboard p { font-size: var(--dash-fonte-corpo); }
 .icone_titulo_amarelo { border-radius: var(--dash-raio-card); }

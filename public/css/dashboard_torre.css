@@ -834,7 +834,7 @@ body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
   --fs-badge: var(--dash-fonte-detalhe);
   --fs-tag: var(--dash-fonte-detalhe);
 }
-.container_1_dash { background: var(--dash-gradiente-cabecalho); border: 1px solid #8b7100; border-left: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); }
+.container_1_dash { background: var(--dash-gradiente-cabecalho); border: 1px solid var(--dash-borda-cabecalho); border-left: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); }
 .container_metricas, .container_meio, .painel-alertas-limite { gap: var(--dash-gap-painel); }
 .card_metrica, .card_grafico, .card_alertas_componente, .container_tabela, .grafico-alertas-limite, .kpi-alertas-limite { background: var(--dash-gradiente-card); border-radius: var(--dash-raio-card); border-color: var(--dash-borda); padding: var(--dash-padding-card); }
 .topo_card_metrica { font-size: var(--dash-fonte-rotulo); font-weight: 600; color: var(--dash-texto-rotulo); }

@@ -7,7 +7,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 ## Para a área de negócio
 
 - O dado **não** está mais em um arquivo fixo dentro de `public/`. Ele nasce no ETL, é salvo no S3 na camada Gold e é lido pelo servidor na hora em que a página abre.
-- Cada arquivo JSON no prefixo `dashboard-suporte/` é uma "captura". A mais recente é a que aparece na tela.
+- Cada arquivo JSON no prefixo `ouro/dashboard_suporte/` é uma "captura". A mais recente é a que aparece na tela.
 - A API compara a captura atual com a anterior para mostrar a variação de chamados abertos. Se não houver uma captura comparável, o painel mostra "Sem histórico".
 - O navegador nunca recebe credenciais AWS. Ele só conhece o endereço `/suporte/buscar`.
 
@@ -56,7 +56,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 | Termo | Significado simples |
 |---|---|
 | Bucket | Pasta raiz no S3 |
-| Prefixo | "caminho" dentro do bucket; aqui, `dashboard-suporte/` |
+| Prefixo | "caminho" dentro do bucket; aqui, `ouro/dashboard_suporte/` |
 | Captura | Um arquivo JSON com um retrato do suporte naquele momento |
 | `LastModified` | Data em que o arquivo foi gravado; define qual captura é a mais recente |
 | Gold | Camada final do ETL, já agregada e pronta para o dashboard |
@@ -89,7 +89,7 @@ A tradução de `SyntaxError` e `TypeError` para mensagens amigáveis fica em `m
 
 ## Pontos preservados de propósito
 
-- O KPI mostra "próximas 24 horas" usando `sla_vencem_proxima24horas`, do JSON. A tabela considera "em risco" somente até 4 horas em `estaEmRisco()`. As duas regras convivem e estão explicadas nos comentários.
+- O indicador e o filtro da tabela consideram em risco os chamados abertos com prazo restante maior que zero e de até 24 horas, inclusive.
 - O botão "Só alta e crítica" mantém seu estado apertado após um novo carregamento, enquanto o gráfico volta a mostrar a equipe completa. Isso já acontecia antes da refatoração.
 - O endereço `/suporte/buscar`, a forma da resposta, os IDs do HTML, as cores e a meta de 95% não mudaram.
 

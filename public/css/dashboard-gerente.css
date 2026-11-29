@@ -520,7 +520,7 @@ body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
   gap: var(--dash-gap-secao);
 }
 
-.header_dashboard { background: var(--dash-gradiente-cabecalho); border-color: #8b7100; border-left: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); padding: 22px; gap: 18px; }
+.header_dashboard { background: var(--dash-gradiente-cabecalho); border-color: var(--dash-borda-cabecalho); border-left: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); padding: 22px; gap: 18px; }
 .header_dashboard h1 { font-size: var(--dash-fonte-titulo); font-weight: 700; }
 .header_dashboard p { font-size: var(--dash-fonte-corpo); }
 .icone_titulo_amarelo { font-size: 19px; }
