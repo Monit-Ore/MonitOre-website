@@ -189,8 +189,8 @@ async function validarPermissaoUsuario(idUsuario, idTorre) {
     return true;
   }
 
-  // 2. Administrador do fabricante ou mineradora da torre
-  if (cargo === "administrador") {
+  // 2. Administrador ou operador do fabricante ou mineradora da torre
+  if (cargo === "administrador" || cargo === "operador") {
     if (reg.fk_empresa === reg.fk_fabricante || reg.fk_empresa === reg.fk_mineradora) {
       return true;
     }
