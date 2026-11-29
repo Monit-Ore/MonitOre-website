@@ -197,7 +197,13 @@ function renderizarProcessosAtencao(processos) {
     const ativos = (Array.isArray(processos) ? processos : [])
         .filter(p => p && (p.nivel === "Crítico" || p.nivel === "Atenção"));
     const totalOcorrencias = ativos.reduce((acc, p) => acc + (Number(p.ocorrencias) || 0), 0);
-    const pcsAfetadosTotal = ativos.reduce((acc, p) => acc + (Number(p.pcs_afetados) || 0), 0);
+    // Cada PC pode ter varios processos em alerta; conta PCs distintos.
+    const pcsDistintos = new Set();
+    ativos.forEach(p => {
+        const id = p.id_pc_industrial ?? p.ID_PC_INDUSTRIAL ?? p.pc_industrial ?? p.PC_INDUSTRIAL;
+        if (id != null && String(id).trim() !== "") pcsDistintos.add(String(id).trim());
+    });
+    const pcsAfetadosTotal = pcsDistintos.size || Math.max(0, ...ativos.map(p => Number(p.pcs_afetados) || 0));
     if (elQtdOc) elQtdOc.textContent = totalOcorrencias;
     if (elQtdPcs) elQtdPcs.textContent = pcsAfetadosTotal;
 
@@ -342,13 +348,81 @@ document.addEventListener("DOMContentLoaded", function () {
     const abrirModalRelatorio = document.getElementById("abrirModalRelatorio");
     const fecharModalRelatorio = document.getElementById("fecharModalRelatorio");
     const cancelarRelatorio = document.getElementById("cancelarRelatorio");
+    const confirmarRelatorio = document.getElementById("confirmarRelatorio");
+    const dataInicioRelatorio = document.getElementById("relatorioDataInicio");
+    const dataFimRelatorio = document.getElementById("relatorioDataFim");
+    const mensagemRelatorio = document.getElementById("relatorioMensagem");
 
-    function abrirRelatorio() { if (modalRelatorio) modalRelatorio.showModal(); }
+    function dataParaInput(diasAtras) {
+        const data = new Date();
+        data.setDate(data.getDate() - diasAtras);
+        const ano = data.getFullYear();
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+        const dia = String(data.getDate()).padStart(2, "0");
+        return `${ano}-${mes}-${dia}`;
+    }
+
+    function definirMensagemRelatorio(texto, tipo) {
+        if (!mensagemRelatorio) return;
+        mensagemRelatorio.textContent = texto || "";
+        mensagemRelatorio.className = `relatorio_mensagem${tipo ? ` ${tipo}` : ""}`;
+    }
+
+    function abrirRelatorio() {
+        if (!modalRelatorio) return;
+        if (dataInicioRelatorio && !dataInicioRelatorio.value) dataInicioRelatorio.value = dataParaInput(30);
+        if (dataFimRelatorio && !dataFimRelatorio.value) dataFimRelatorio.value = dataParaInput(0);
+        definirMensagemRelatorio("", "");
+        modalRelatorio.showModal();
+    }
+
     function fecharRelatorio() { if (modalRelatorio && modalRelatorio.open) modalRelatorio.close(); }
+
+    async function gerarRelatorio() {
+        const inicio = dataInicioRelatorio ? dataInicioRelatorio.value : "";
+        const fim = dataFimRelatorio ? dataFimRelatorio.value : "";
+
+        if (!inicio || !fim) {
+            definirMensagemRelatorio("Informe a data início e a data fim.", "erro");
+            return;
+        }
+        if (inicio > fim) {
+            definirMensagemRelatorio("A data início não pode ser maior que a data fim.", "erro");
+            return;
+        }
+
+        const textoOriginal = confirmarRelatorio ? confirmarRelatorio.textContent : "Gerar";
+        if (confirmarRelatorio) {
+            confirmarRelatorio.disabled = true;
+            confirmarRelatorio.textContent = "Gerando...";
+        }
+        definirMensagemRelatorio("Montando o PDF com as leituras do período...", "info");
+
+        try {
+            const pdf = await dashboardProcessosService.gerarRelatorio(inicio, fim);
+            const url = URL.createObjectURL(pdf);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `relatorio-processos_${inicio}_a_${fim}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            fecharRelatorio();
+        } catch (erro) {
+            definirMensagemRelatorio(erro.message || "Não foi possível gerar o relatório.", "erro");
+        } finally {
+            if (confirmarRelatorio) {
+                confirmarRelatorio.disabled = false;
+                confirmarRelatorio.textContent = textoOriginal;
+            }
+        }
+    }
 
     abrirModalRelatorio?.addEventListener("click", abrirRelatorio);
     fecharModalRelatorio?.addEventListener("click", fecharRelatorio);
     cancelarRelatorio?.addEventListener("click", fecharRelatorio);
+    confirmarRelatorio?.addEventListener("click", gerarRelatorio);
     modalRelatorio?.addEventListener("click", function (evento) {
         if (evento.target === modalRelatorio) fecharRelatorio();
     });

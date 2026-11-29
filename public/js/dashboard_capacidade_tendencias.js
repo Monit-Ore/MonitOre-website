@@ -23,7 +23,7 @@ function renderizarDashboard(torres, ultimaAtualizacao, mensagemIndisponivel = "
     critico_previsto: ["Crítico previsto", "critica_prevista", "fa-clock"],
     crescimento: ["Crescimento preocupante", "alerta", "fa-arrow-trend-up"],
     pressao: ["Sob pressão", "alerta", "fa-triangle-exclamation"],
-    sem_dados: ["Sem dados", "normal", "fa-circle-question"],
+    sem_dados: ["Sem dados", "normal sem_monitoramento", "fa-circle-question"],
   };
   const ordemSituacoes = ["critico", "atencao", "critico_previsto", "atencao_prevista", "crescimento", "pressao"];
   const formatoNumero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
@@ -178,37 +178,7 @@ function renderizarDashboard(torres, ultimaAtualizacao, mensagemIndisponivel = "
 
 }
 
-const botaoMenu = document.querySelector(".botao_menu");
-const navegacao = document.getElementById("navegacao");
-
-function definirMenu(aberto) {
-  document.body.classList.toggle("menu-aberto", aberto);
-  botaoMenu.setAttribute("aria-expanded", String(aberto));
-  botaoMenu.querySelector("span").textContent = aberto ? "Fechar menu" : "Menu";
-}
-
-botaoMenu.addEventListener("click", () => {
-  const abrir = !document.body.classList.contains("menu-aberto");
-  definirMenu(abrir);
-  if (abrir) navegacao.querySelector("a").focus();
-});
-
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape" && document.body.classList.contains("menu-aberto")) {
-    definirMenu(false);
-    botaoMenu.focus();
-  }
-});
-
-document.addEventListener("click", (evento) => {
-  if (document.body.classList.contains("menu-aberto") &&
-      !navegacao.contains(evento.target) && !botaoMenu.contains(evento.target)) {
-    definirMenu(false);
-  }
-});
-
-window.matchMedia("(max-width: 900px)").addEventListener("change", () => definirMenu(false));
-
+// Menu controlado por global.js.
 const nomeUsuario = sessionStorage.getItem("NOME_USUARIO")?.trim();
 const cargoUsuario = sessionStorage.getItem("CARGO_USUARIO")?.trim();
 
