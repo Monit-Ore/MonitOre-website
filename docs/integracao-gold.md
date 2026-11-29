@@ -11,7 +11,7 @@ Instale as dependências com `npm install`. Acrescente as variáveis de
 Não substitua as configurações existentes do MySQL e da sessão.
 
 Para S3, configure `GOLD_FONTE=s3`, `AWS_REGION` com a região real do bucket,
-`GOLD_S3_BUCKET=monitore-ouro-2026` e, se necessário, `GOLD_S3_PREFIXO` com a pasta dos objetos.
+`GOLD_S3_BUCKET=monitore2026` e `GOLD_S3_PREFIXO=ouro/`.
 O prefixo não deve conter o nome do bucket nem `s3://`.
 
 O bucket precisa conter os dois arquivos completos gerados na mesma execução do tratamento:
@@ -19,12 +19,12 @@ O bucket precisa conter os dois arquivos completos gerados na mesma execução d
 - `PANORAMA_TORRES.json`
 - `PANORAMA_ANALISE_COMPONENTES.json`
 
-Os arquivos ficam na raiz por padrão. O backend usa o SDK oficial da AWS e as credenciais
+Os arquivos ficam em `s3://monitore2026/ouro/`. O backend usa o SDK oficial da AWS e as credenciais
 do ambiente (perfil AWS, role da instância ou variáveis de ambiente). O bucket pode continuar
 privado. A identidade do backend precisa de `s3:GetObject` apenas para esses objetos.
 Não é necessário acesso público, CORS no bucket, `ListBucket` ou permissão de escrita para a dashboard.
 
-Exemplo de política de leitura para objetos na raiz:
+Exemplo de política de leitura para o prefixo oficial:
 
 ```json
 {
@@ -33,14 +33,14 @@ Exemplo de política de leitura para objetos na raiz:
     "Effect": "Allow",
     "Action": "s3:GetObject",
     "Resource": [
-      "arn:aws:s3:::monitore-ouro-2026/PANORAMA_TORRES.json",
-      "arn:aws:s3:::monitore-ouro-2026/PANORAMA_ANALISE_COMPONENTES.json"
+      "arn:aws:s3:::monitore2026/ouro/PANORAMA_TORRES.json",
+      "arn:aws:s3:::monitore2026/ouro/PANORAMA_ANALISE_COMPONENTES.json"
     ]
   }]
 }
 ```
 
-Se houver prefixo, inclua-o nos dois ARNs. Objetos criptografados com chave KMS própria
+Objetos criptografados com chave KMS própria
 também exigem permissão de descriptografia nessa chave.
 
 Para testar com os arquivos locais, configure:

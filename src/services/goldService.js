@@ -1,5 +1,5 @@
 // Para que serve: é o único lugar que sabe ONDE e COMO buscar dados no bucket S3.
-// Monta as chaves gold/{hostname}/..., lista só os dias do intervalo, lê latest.json
+// Monta as chaves ouro/{hostname}/..., lista só os dias do intervalo, lê latest.json
 // e entrega lotes das capturas mais recentes para o carregamento progressivo.
 var {  // declara a variável usada nos cálculos abaixo.
   GetObjectCommand,  // executa: GetObjectCommand,.
@@ -9,12 +9,12 @@ var {  // declara a variável usada nos cálculos abaixo.
 
 const LIMITE_CONCORRENCIA = 10;  // declara a constante LIMITE_CONCORRENCIA com o valor indicado.
 const REGEX_TIMESTAMP = /_(\d{8}-\d{6})(?:_[^/]+)?\.json$/i;  // declara a constante REGEX_TIMESTAMP com o valor indicado.
-const CAMADA_GOLD = "gold";  // declara a constante CAMADA_GOLD com o valor indicado.
+const CAMADA_GOLD = "ouro";  // declara a constante CAMADA_GOLD com o valor indicado.
 
-function validarCamada(camada) {  // define validarCamada: valida bronze/silver/gold antes de montar a chave.
+function validarCamada(camada) {  // define validarCamada: valida bronze/silver/ouro antes de montar a chave.
   var valor = String(camada ?? CAMADA_GOLD).trim().toLowerCase();  // declara a variável valor com o valor indicado.
 
-  if (!["bronze", "silver", "gold"].includes(valor)) {  // se a condição for verdadeira, executa o bloco abaixo.
+  if (!["bronze", "silver", "ouro"].includes(valor)) {  // se a condição for verdadeira, executa o bloco abaixo.
     throw new Error("Camada inválida.");  // lança erro e interrompe o fluxo.
   }  // fecha o bloco iniciado nas linhas anteriores.
 
@@ -43,12 +43,12 @@ function partesDataUtc(data) {  // define partesDataUtc: converte a data para AA
 }  // fecha o bloco iniciado nas linhas anteriores.
 
 // Único lugar que monta prefixos/chaves dentro do bucket.
-function prefixoPorDia(hostname, data, camada = CAMADA_GOLD) {  // define prefixoPorDia: monta o prefixo gold/{hostname}/AAAA/MM/DD usado na listagem do bucket.
+function prefixoPorDia(hostname, data, camada = CAMADA_GOLD) {  // define prefixoPorDia: monta o prefixo ouro/{hostname}/AAAA/MM/DD usado na listagem do bucket.
   var partes = partesDataUtc(data);  // declara a variável partes com o valor indicado.
   return `${validarCamada(camada)}/${validarHostname(hostname)}/${partes.ano}/${partes.mes}/${partes.dia}`;  // devolve o valor indicado para quem chamou.
 }  // fecha o bloco iniciado nas linhas anteriores.
 
-function chaveLatest(hostname) {  // define chaveLatest: monta a chave gold/{hostname}/latest.json (captura atual).
+function chaveLatest(hostname) {  // define chaveLatest: monta a chave ouro/{hostname}/latest.json (captura atual).
   return `${validarCamada(CAMADA_GOLD)}/${validarHostname(hostname)}/latest.json`;  // devolve o valor indicado para quem chamou.
 }  // fecha o bloco iniciado nas linhas anteriores.
 
@@ -64,12 +64,12 @@ function timestampDoNome(chave) {  // define timestampDoNome: extrai AAAAMMDD-HH
 }  // fecha o bloco iniciado nas linhas anteriores.
 
 function criarServicoGold(opcoes = {}) {  // define criarServicoGold: fábrica do serviço que lê o bucket S3.
-  var bucket = opcoes.bucket ?? process.env.S3_BUCKET;  // declara a variável bucket com o valor indicado.
+  var bucket = opcoes.bucket ?? process.env.GOLD_S3_BUCKET;  // declara a variável bucket com o valor indicado.
   var client = opcoes.client ?? new S3Client({ region: process.env.AWS_REGION });  // declara a variável client com o valor indicado.
 
-  function conferirBucket() {  // define conferirBucket: garante que S3_BUCKET foi configurado antes de qualquer leitura.
+  function conferirBucket() {  // define conferirBucket: garante que GOLD_S3_BUCKET foi configurado antes de qualquer leitura.
     if (!bucket) {  // se a condição for verdadeira, executa o bloco abaixo.
-      throw new Error("S3_BUCKET não configurado.");  // lança erro e interrompe o fluxo.
+      throw new Error("GOLD_S3_BUCKET não configurado.");  // lança erro e interrompe o fluxo.
     }  // fecha o bloco iniciado nas linhas anteriores.
     return bucket;  // devolve o valor indicado para quem chamou.
   }  // fecha o bloco iniciado nas linhas anteriores.
@@ -154,7 +154,7 @@ function criarServicoGold(opcoes = {}) {  // define criarServicoGold: fábrica d
     return chaves.map((item) => item.chave);  // devolve o valor indicado para quem chamou.
   }  // fecha o bloco iniciado nas linhas anteriores.
 
-  async function listarDatasDisponiveis(hostname) {  // define listarDatasDisponiveis: descobre quais dias existem de verdade em gold/{hostname}/.
+  async function listarDatasDisponiveis(hostname) {  // define listarDatasDisponiveis: descobre quais dias existem de verdade em ouro/{hostname}/.
     const hostnameValido = validarHostname(hostname);  // declara a constante hostnameValido com o valor indicado.
     const prefixo = `${CAMADA_GOLD}/${hostnameValido}/`;  // declara a constante prefixo com o valor indicado.
     const datas = new Set();  // declara a constante datas com o valor indicado.
@@ -265,8 +265,8 @@ var clienteS3 = new S3Client({
 
 function configuracaoGold() {
   return {
-    bucket: process.env.MONITORE_BUCKET || process.env.S3_BUCKET || "",
-    prefixo: (process.env.S3_PREFIX_GOLD || "gold").replace(/^\/+|\/+$/g, ""),
+    bucket: process.env.GOLD_S3_BUCKET || "",
+    prefixo: (process.env.GOLD_S3_PREFIXO || "ouro/").replace(/^\/+|\/+$/g, ""),
   };
 }
 

@@ -58,7 +58,7 @@ RELATORIO_TIMEOUT_MS=120000
 - `RELATORIO_TIMEOUT_MS`: tempo máximo de geração (padrão: 120000 ms).
 
 O histórico continua vindo da mesma configuração Gold já usada pelo site
-(`MONITORE_BUCKET` / `S3_BUCKET` e `S3_PREFIX_GOLD`). Sem bucket configurado, a
+(`GOLD_S3_BUCKET` e `GOLD_S3_PREFIXO`). Sem bucket configurado, a
 leitura usa `public/gold/historico_processos.json` local.
 
 ## Instância
@@ -72,7 +72,7 @@ leitura usa `public/gold/historico_processos.json` local.
 
 O jar também funciona de forma autônoma, sem o Node: basta omitir `--entrada`.
 Nesse modo ele lê `historico_processos.json` diretamente do S3 usando
-`MONITORE_BUCKET` (ou `S3_BUCKET`), `S3_PREFIX_GOLD` e as credenciais padrão da
+`GOLD_S3_BUCKET`, `GOLD_S3_PREFIXO` e as credenciais padrão da
 AWS da instância:
 
 ```bash

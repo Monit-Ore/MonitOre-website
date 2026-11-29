@@ -30,7 +30,7 @@ A tela chama-se **Dashboard Preditiva de Processos** e utiliza telemetria de CPU
 
 - A captura real no PC Industrial depende do agente/coletor externo configurado na torre.
 - A consolidação completa Bronze -> Prata -> Gold depende da ETL executada em EC2/S3.
-- A leitura em produção depende de `S3_BUCKET_OURO`, credenciais AWS e da chave `ouro/<HOSTNAME>/ultimas-24h.json`.
+- A leitura em produção depende de `GOLD_S3_BUCKET`, credenciais AWS e da chave `ouro/<HOSTNAME>/ultimas-24h.json`.
 - Os limites padrão são usados enquanto não houver limites cadastrados no MySQL:
   - CPU: atenção em 80% e crítico em 90%.
   - RAM: atenção em 80% e crítico em 90%.
@@ -363,8 +363,8 @@ Exemplo de `.env` em produção:
 
 ```env
 PREDITIVA_FONTE=s3
-S3_BUCKET_OURO=nome-do-bucket
-S3_PREFIXO_OURO=ouro/
+GOLD_S3_BUCKET=monitore2026
+GOLD_S3_PREFIXO=ouro/
 AWS_REGION=us-east-1
 ```
 
@@ -379,7 +379,7 @@ Para a dashboard sair do estado “Aguardando Camada Gold”, coloque o JSON rea
 No modo S3, procura:
 
 ```text
-<S3_BUCKET_OURO>/<S3_PREFIXO_OURO>/<HOSTNAME>/ultimas-24h.json
+<GOLD_S3_BUCKET>/<GOLD_S3_PREFIXO>/<HOSTNAME>/ultimas-24h.json
 ```
 
 ## 11. Execução e testes

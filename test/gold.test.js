@@ -43,7 +43,7 @@ test("lê os dois JSONs locais e relê após atualização, sem transformar null
 
 test("S3 usa bucket e prefixo configurados e consome o corpo dos dois objetos", async () => {
   const pedidos = [];
-  const ler = criarLeitorGold({ fonte: "s3", bucket: "monitore-ouro-2026", prefixo: "panorama", regiao: "us-east-1" }, {
+  const ler = criarLeitorGold({ fonte: "s3", bucket: "monitore2026", prefixo: "ouro", regiao: "us-east-1" }, {
     s3Client: { async send(comando) {
       pedidos.push(comando.input);
       return { Body: { transformToString: async () => JSON.stringify(
@@ -53,8 +53,8 @@ test("S3 usa bucket e prefixo configurados e consome o corpo dos dois objetos", 
   const dados = await ler();
   assert.equal(dados.componentes.length, 1);
   assert.deepEqual(pedidos, [
-    { Bucket: "monitore-ouro-2026", Key: "panorama/PANORAMA_TORRES.json" },
-    { Bucket: "monitore-ouro-2026", Key: "panorama/PANORAMA_ANALISE_COMPONENTES.json" },
+    { Bucket: "monitore2026", Key: "ouro/PANORAMA_TORRES.json" },
+    { Bucket: "monitore2026", Key: "ouro/PANORAMA_ANALISE_COMPONENTES.json" },
   ]);
 });
 

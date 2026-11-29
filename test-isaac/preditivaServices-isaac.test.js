@@ -405,7 +405,7 @@ console.log("\n[12] Model S3 — cliente falso");
       ContentLength: 100,
       Body: fazerBodyS3(payloadValido)
     }));
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste";
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste";
     process.env.PREDITIVA_FONTE = "s3";
 
     var resultado = await preditivaModel.buscarMetricasHardware(HOSTNAME_TESTE);
@@ -423,7 +423,7 @@ console.log("\n[12] Model S3 — cliente falso");
       ContentLength: 100,
       Body: fazerBodyS3(payloadValido)
     }, contador));
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste";
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste";
     process.env.PREDITIVA_FONTE = "s3";
 
     await preditivaModel.buscarMetricasHardware(HOSTNAME_TESTE);
@@ -442,7 +442,7 @@ console.log("\n[12] Model S3 — cliente falso");
       ContentLength: 100,
       Body: fazerBodyS3(payloadValido)
     }));
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste";
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste";
     process.env.PREDITIVA_FONTE = "s3";
     await preditivaModel.buscarMetricasHardware(HOSTNAME_TESTE);
 
@@ -471,7 +471,7 @@ console.log("\n[12] Model S3 — cliente falso");
     errNoKey.name = "NoSuchKey";
     errNoKey.$metadata = { httpStatusCode: 404 };
     preditivaModel._setS3Client(fakerS3(errNoKey));
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste";
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste";
     process.env.PREDITIVA_FONTE = "s3";
 
     var resultado = await preditivaModel.buscarMetricasHardware(HOSTNAME_TESTE);
@@ -485,7 +485,7 @@ console.log("\n[12] Model S3 — cliente falso");
     errAccess.name = "AccessDenied";
     errAccess.$metadata = { httpStatusCode: 403 };
     preditivaModel._setS3Client(fakerS3(errAccess));
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste";
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste";
     process.env.PREDITIVA_FONTE = "s3";
 
     var lancouErro = false;
@@ -507,7 +507,7 @@ console.log("\n[12] Model S3 — cliente falso");
       ContentLength: 26 * 1024 * 1024,  // 26 MB
       Body: fazerBodyS3(payloadValido)
     }));
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste";
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste";
     process.env.PREDITIVA_FONTE = "s3";
 
     var lancouErro = false;
@@ -521,10 +521,10 @@ console.log("\n[12] Model S3 — cliente falso");
     preditivaModel._resetS3Client();
   });
 
-  await okAsync("S3_BUCKET_OURO não configurado → lança ErroFonteIndisponivel", async function () {
+  await okAsync("GOLD_S3_BUCKET não configurado → lança ErroFonteIndisponivel", async function () {
     preditivaModel._limparCache();
     preditivaModel._setS3Client(fakerS3({ ETag: '"x"', LastModified: new Date(), ContentLength: 10, Body: fazerBodyS3(payloadValido) }));
-    delete process.env.S3_BUCKET_OURO;
+    delete process.env.GOLD_S3_BUCKET;
     process.env.PREDITIVA_FONTE = "s3";
 
     var lancouErro = false;
@@ -536,7 +536,7 @@ console.log("\n[12] Model S3 — cliente falso");
     }
     assert.ok(lancouErro, "sem bucket deve lançar ErroFonteIndisponivel");
     preditivaModel._resetS3Client();
-    process.env.S3_BUCKET_OURO = "meu-bucket-teste"; // restaura
+    process.env.GOLD_S3_BUCKET = "meu-bucket-teste"; // restaura
   });
 
   // ============================================================================
