@@ -87,6 +87,7 @@ out
 dist
 .output
 
+
 # Gatsby files
 .cache/
 # Comment in the public line in if your project uses Gatsby and not Next.js
@@ -153,3 +154,8 @@ public/imgs/.DS_Store
 
 # Dados simulados locais da dashboard (a fonte real é o S3 via backend).
 public/dados/
+
+gold
+documentos
+# Contexto local do projeto
+/CONTEXTO-MONITORE-EXPORTAR.md
