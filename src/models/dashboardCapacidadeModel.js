@@ -1,7 +1,11 @@
 var mysql = require("mysql2");
 var database = require("../database/config");
 
+// Busca cadastro e limites; as medições e previsões chegam separadamente pela Gold.
 async function buscarTorres(idUsuario, fkEmpresa) {
+  // INNER JOIN exige a permissão e a mineradora; LEFT JOIN preserva a torre mesmo
+  // sem PC ou limite cadastrado. WHERE restringe ao usuário e fabricante da sessão.
+  // mysql.escape transforma os IDs em valores seguros para esta consulta SQL.
   const linhas = await database.executar(`
     SELECT t.id_torre, t.nome AS torre, t.codigo, t.monitoramento_ativo,
            m.razao_social AS mineradora, c.nome AS componente,
@@ -17,6 +21,8 @@ async function buscarTorres(idUsuario, fkEmpresa) {
     ORDER BY m.razao_social, t.codigo, t.id_torre, c.nome;
   `);
 
+  // O JOIN pode gerar várias linhas por torre (PCs e componentes).
+  // Map agrupa pelo id_torre para devolver um objeto por torre, com seus componentes.
   const torres = new Map();
 
   for (const linha of linhas) {

@@ -11,6 +11,7 @@
   <link rel="icon" href="./imgs/favicon.svg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="./js/permissao.js" defer></script>
+  <!-- defer executa após o HTML ser lido, na ordem: constantes/validação antes da tela. -->
   <script src="./js/dashboard_capacidade_dados.js" defer></script>
   <script src="./js/dashboard_capacidade_tendencias.js" defer></script>
 </head>
@@ -61,6 +62,7 @@
     <div id="dados-dashboard">
       <p id="estado-dashboard" class="estado_dashboard" role="status">Carregando dados…</p>
 
+      <!-- Os três KPIs são preenchidos pelo JS contando torres em cada grupo. -->
       <section aria-label="Indicadores operacionais">
         <div class="controle_kpis">
           <button type="button" id="alternar-kpis" aria-controls="indicadores-operacionais" aria-expanded="true">Ocultar KPIs</button>
@@ -94,6 +96,7 @@
             </label>
           </div>
           <div class="tabela_responsiva" id="regiao-prioridades" tabindex="0" role="region" aria-labelledby="titulo-prioridades">
+            <!-- Cada linha representa um componente de um PC. Variação e previsões vêm da Gold. -->
             <table class="tabela_custom tabela_prioridades" id="tabela-prioridades">
               <thead>
                 <tr>

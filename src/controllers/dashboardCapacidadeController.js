@@ -1,10 +1,13 @@
 var dashboardCapacidadeModel = require("../models/dashboardCapacidadeModel");
 var goldService = require("../services/goldService_dashCapacidade");
 
+// Coordena a consulta: sessão -> cadastro autorizado no MySQL -> Gold -> resposta JSON.
+// Não calcula médias nem previsões; goldService monta os dados que a página recebe.
 async function buscarPanorama(req, res) {
   const idUsuario = req.session?.ID_USUARIO;
   const fkEmpresa = req.session?.FK_EMPRESA_USUARIO;
 
+  // Evita reutilizar no navegador uma resposta antiga com dados de outro carregamento.
   res.set("Cache-Control", "no-store");
 
   if (!idUsuario || !fkEmpresa) {
@@ -12,6 +15,7 @@ async function buscarPanorama(req, res) {
   }
 
   try {
+    // Sem torres permitidas, devolve lista vazia e nem precisa consultar os arquivos Gold.
     const cadastros = await dashboardCapacidadeModel.buscarTorres(idUsuario, fkEmpresa);
     if (!cadastros.length) {
       return res.status(200).json({ torres: [], ultimaAtualizacao: null, mensagem: "" });

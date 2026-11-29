@@ -2224,6 +2224,11 @@
      * 6. INICIALIZAÇÃO
      * ------------------------------------------------------------------- */
     document.addEventListener('DOMContentLoaded', async () => {  // executa: document.addEventListener('DOMContentLoaded', async () => {.
+      // Links do panorama identificam a torre mesmo ao abrir em outra aba.
+      const idTorreDaUrl = new URLSearchParams(window.location.search).get('idTorre');
+      if (idTorreDaUrl && /^[1-9]\d*$/.test(idTorreDaUrl)) {
+        sessionStorage.setItem(CONFIG.chavesSessao.idTorre, idTorreDaUrl);
+      }
       configurarUsuarioDoMenu();  // executa: configurarUsuarioDoMenu();.
       configurarEventosDaPagina();  // executa: configurarEventosDaPagina();.
       configurarFiltroHoraDesempenho({ horas: ['00'] });  // executa: configurarFiltroHoraDesempenho({ horas: ['00'] });.

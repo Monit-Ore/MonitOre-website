@@ -1,3 +1,5 @@
+/* Aparência da Panorama Operacional. Os tokens centralizam cores, fontes e medidas.
+   Este arquivo cuida do visual; contagens e dados ficam no JavaScript e na Gold. */
 @import url("./dashboard-tokens.css");
 
 * {
@@ -27,6 +29,7 @@ body {
   min-height: 100vh;
 }
 
+/* Layout principal: menu na primeira coluna e conteúdo na segunda. */
 .container_responsivo {
   display: grid;
   grid-template-columns: clamp(224px, 20vw, 300px) minmax(0, 1fr);
@@ -316,6 +319,7 @@ body {
 
 .tabela_custom tbody tr:hover { background: rgb(255 255 255 / 3%); }
 
+/* Preserva espaço para as cinco colunas; o contêiner permite rolagem em telas menores. */
 .tabela_prioridades { min-width: 880px; }
 .tabela_prioridades thead th {
   position: sticky;
@@ -330,7 +334,10 @@ body {
 .nome_torre_prioridade {
   color: var(--amarelo);
   font-weight: 700;
+  text-decoration: none;
 }
+
+.nome_torre_prioridade:hover { text-decoration: underline; }
 
 .sub_item {
   display: block;
@@ -449,6 +456,8 @@ body {
 }
 
 .torre_nome { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.torre_status { text-decoration: none; }
+.torre_status:hover { border-color: var(--amarelo); }
 .torre_detalhe { color: var(--cinza-sub); font-size: 12px; line-height: 1.25; }
 .torre_atualizacao { color: var(--cinza-sub); font-size: 11px; line-height: 1.4; }
 .header_dashboard .atualizacao_dados { margin-top: 10px; font-size: 12px; }
@@ -566,6 +575,7 @@ body {
   .grupo_torres:not([data-grupo="normal"]) .mapa_torres { grid-template-columns: 1fr; }
 }
 
+/* Organiza os cartões dos KPIs; hidden permite recolher todos pelo botão. */
 .indicadores_operacionais {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
