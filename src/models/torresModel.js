@@ -157,10 +157,12 @@ async function buscarTorrePorId(id, fkEmpresa) {
   // Busca os componentes vinculados a este PC Industrial
   var instrucaoComponentes = `SELECT 
     la.fk_componente, 
+    c.nome AS nome_componente,
     la.critico,
     la.atencao,
     la.limite_alerta_diario
     FROM limite_alerta la
+    INNER JOIN componente c ON c.id_componente = la.fk_componente
     INNER JOIN PC_Industrial pc ON pc.id_pc_industrial = la.fk_pc_industrial
     WHERE pc.fk_torre = ${mysql.escape(id)};`;
 
