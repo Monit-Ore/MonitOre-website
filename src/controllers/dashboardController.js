@@ -260,7 +260,7 @@ async function carregarDashboardMineradoras() {
     }, 0);
 
     return {
-      atualizado_em: new Date().toISOString(),
+      atualizado_em: null,
       kpis: {
         TOTAL_MINERADORAS_MONITORADAS: mineradoras.length,
         TOTAL_TORRES_MONITORADAS: totalTorres,

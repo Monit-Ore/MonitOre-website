@@ -116,6 +116,9 @@ function aplicarVariacao(elemento, valor) {
 }
 
 function converterData(valor) {
+  if (typeof valor !== "string" || !valor.trim()) {
+    return null;
+  }
   const data = new Date(valor);
   return Number.isNaN(data.getTime()) ? null : data;
 }
@@ -138,7 +141,7 @@ function atualizarSelo(valor) {
   }
   const data = converterData(valor);
   if (!data) {
-    selo.textContent = "Sem atualização disponível";
+    selo.textContent = "Dados atualizados às --:--";
     selo.classList.add("desatualizado");
     return;
   }
