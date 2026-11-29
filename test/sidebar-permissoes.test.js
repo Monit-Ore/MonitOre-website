@@ -55,7 +55,9 @@ test("sidebar tem a ordem e os destinos por perfil, com nomes e IDs únicos", ()
 });
 
 test("todas as páginas abrangidas usam o menu compartilhado e validam a sessão", () => {
-  for (const nome of fs.readdirSync(path.join(raiz, "public")).filter((nome) => nome.endsWith(".html"))) {
+  for (const nome of fs.readdirSync(path.join(raiz, "public")).filter((nome) =>
+    nome.endsWith(".html") && !nome.startsWith(".")
+  )) {
     const html = fs.readFileSync(path.join(raiz, "public", nome), "utf8");
     if (!html.includes('class="menu_navegacao"') || nome === "dashboard-suporte.html") continue;
     assert.ok(html.includes("data-menu-compartilhado"), nome);

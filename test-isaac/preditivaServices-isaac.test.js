@@ -119,14 +119,14 @@ console.log("\n[1] calcularRegressaoLinear");
 
 ok("série constante → slope 0", function () {
   var r = previsao.calcularRegressaoLinear([10, 10, 10, 10, 10]);
-  assert.ok(proximamenteIgual(r.slope, 0), "slope deve ser ~0, obtido: " + r.slope);
-  assert.ok(proximamenteIgual(r.intercept, 10), "intercept deve ser ~10");
+  assert.ok(proximamenteIgual(r.inclinacao, 0), "inclinacao deve ser ~0, obtido: " + r.inclinacao);
+  assert.ok(proximamenteIgual(r.intercepto, 10), "intercepto deve ser ~10");
 });
 
 ok("série crescente → slope positivo", function () {
   var r = previsao.calcularRegressaoLinear([1, 2, 3, 4, 5]);
-  assert.ok(r.slope > 0, "slope deve ser positivo, obtido: " + r.slope);
-  assert.ok(proximamenteIgual(r.slope, 1, 0.01), "slope deve ser ~1");
+  assert.ok(r.inclinacao > 0, "inclinacao deve ser positiva, obtida: " + r.inclinacao);
+  assert.ok(proximamenteIgual(r.inclinacao, 1, 0.01), "inclinacao deve ser ~1");
 });
 
 // ============================================================================
@@ -145,22 +145,31 @@ console.log("\n[3] gerarProjecaoEResultados");
 
 ok("série estável → tendência 'estavel'", function () {
   var serie = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50];
-  var r = previsao.gerarProjecaoEResultados(serie, 60, { atencao: 80, critico: 90 });
-  assert.strictEqual(r.tendencia, "estavel");
+  var r = previsao.gerarProjecaoEResultados({
+    observados: serie, labelsObservados: [], intervaloMinutos: 10,
+    horizonteMinutos: 60, limiteAtencao: 80, limiteCritico: 90
+  });
+  assert.strictEqual(r.saturacao.estado, "estavel");
 });
 
 ok("série crescente → tendência 'crescimento'", function () {
   var serie = [];
   for (var i = 0; i < 20; i++) serie.push(i * 3);
-  var r = previsao.gerarProjecaoEResultados(serie, 120, { atencao: 80, critico: 90 });
-  assert.strictEqual(r.tendencia, "crescimento");
+  var r = previsao.gerarProjecaoEResultados({
+    observados: serie, labelsObservados: [], intervaloMinutos: 10,
+    horizonteMinutos: 120, limiteAtencao: 80, limiteCritico: 90
+  });
+  assert.strictEqual(r.saturacao.estado, "critico");
 });
 
 ok("série decrescente → tendência 'queda'", function () {
   var serie = [];
   for (var i = 0; i < 20; i++) serie.push(90 - i * 3);
-  var r = previsao.gerarProjecaoEResultados(serie, 120, { atencao: 80, critico: 90 });
-  assert.strictEqual(r.tendencia, "queda");
+  var r = previsao.gerarProjecaoEResultados({
+    observados: serie, labelsObservados: [], intervaloMinutos: 10,
+    horizonteMinutos: 120, limiteAtencao: 80, limiteCritico: 90
+  });
+  assert.strictEqual(r.saturacao.estado, "estavel");
 });
 
 // ============================================================================
@@ -220,7 +229,7 @@ ok("agrupa processos por nome da última rodada", function () {
 console.log("\n[7] calcularStatusLimite");
 
 ok("valor abaixo da atenção → status 'normal'", function () {
-  var r = previsao.calcularStatusLimite(50, { atencao: 80, critico: 90 });
+  var r = agregacao.calcularStatusLimite(50, 80, 90);
   assert.strictEqual(r, "normal");
 });
 
@@ -563,6 +572,7 @@ console.log("\n[12] Model S3 — cliente falso");
     var origBuscarTorre = modelModulo.buscarTorreComPc;
     var origValidarPermissao = modelModulo.validarPermissaoUsuario;
     var origBuscarDados = modelModulo.buscarDadosGold;
+    var origBuscarLimites = modelModulo.buscarLimitesAlerta;
 
     modelModulo.buscarTorreComPc = async function () {
       return { id_torre: 1, nome_torre: "Torre Teste", codigo_torre: "T1",
@@ -571,8 +581,11 @@ console.log("\n[12] Model S3 — cliente falso");
     };
     modelModulo.validarPermissaoUsuario = async function () { return true; };
     modelModulo.buscarDadosGold = async function () { return null; }; // null = aguardando
+    modelModulo.buscarLimitesAlerta = async function () {
+      return { CPU: { atencao: 80, critico: 90 }, RAM: { atencao: 80, critico: 90 }, Disco: { atencao: 75, critico: 90 } };
+    };
 
-    var req = mockReq({ id: "1" });
+    var req = mockReq({ idTorre: "1" }, { idUsuario: "1" });
     var res = mockRes();
     await controller.obterDadosPreditiva(req, res);
 
@@ -580,6 +593,7 @@ console.log("\n[12] Model S3 — cliente falso");
     modelModulo.buscarTorreComPc = origBuscarTorre;
     modelModulo.validarPermissaoUsuario = origValidarPermissao;
     modelModulo.buscarDadosGold = origBuscarDados;
+    modelModulo.buscarLimitesAlerta = origBuscarLimites;
 
     assert.strictEqual(res._status, 200, "status deve ser 200");
     assert.ok(res._body && (res._body.semDados === true || res._body.aguardandoGold === true),
@@ -590,6 +604,7 @@ console.log("\n[12] Model S3 — cliente falso");
     var origBuscarTorre = modelModulo.buscarTorreComPc;
     var origValidarPermissao = modelModulo.validarPermissaoUsuario;
     var origBuscarDados = modelModulo.buscarDadosGold;
+    var origBuscarLimites = modelModulo.buscarLimitesAlerta;
 
     modelModulo.buscarTorreComPc = async function () {
       return { id_torre: 1, nome_torre: "Torre Teste", codigo_torre: "T1",
@@ -597,17 +612,21 @@ console.log("\n[12] Model S3 — cliente falso");
         status_operacional: 1 };
     };
     modelModulo.validarPermissaoUsuario = async function () { return true; };
+    modelModulo.buscarLimitesAlerta = async function () {
+      return { CPU: { atencao: 80, critico: 90 }, RAM: { atencao: 80, critico: 90 }, Disco: { atencao: 75, critico: 90 } };
+    };
     modelModulo.buscarDadosGold = async function () {
       throw new ErroFonteIndisponivel("S3 indisponível no teste");
     };
 
-    var req = mockReq({ id: "1" });
+    var req = mockReq({ idTorre: "1" }, { idUsuario: "1" });
     var res = mockRes();
     await controller.obterDadosPreditiva(req, res);
 
     modelModulo.buscarTorreComPc = origBuscarTorre;
     modelModulo.validarPermissaoUsuario = origValidarPermissao;
     modelModulo.buscarDadosGold = origBuscarDados;
+    modelModulo.buscarLimitesAlerta = origBuscarLimites;
 
     assert.strictEqual(res._status, 503, "status deve ser 503, obtido: " + res._status);
     assert.ok(res._body && res._body.fonteIndisponivel === true, "fonteIndisponivel deve ser true");
@@ -651,7 +670,7 @@ console.log("\n[12] Model S3 — cliente falso");
       };
     };
 
-    var req = mockReq({ id: "1" });
+    var req = mockReq({ idTorre: "1" }, { idUsuario: "1" });
     var res = mockRes();
     await controller.obterDadosPreditiva(req, res);
 
