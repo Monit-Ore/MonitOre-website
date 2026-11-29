@@ -6,7 +6,8 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 MonitOre-python
-.dockerignore
+# O .dockerignore deve versionar junto com o Dockerfile (ele impede que .env* entre no build).
+!.dockerignore
 AGENTS.md
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
@@ -151,7 +152,8 @@ vite.config.ts.timestamp-*
 public/.DS_Store
 public/imgs/.DS_Store
 
-MonitOre-python
+# Dados simulados locais da dashboard (a fonte real é o S3 via backend).
+public/dados/
 
 gold
 documentos

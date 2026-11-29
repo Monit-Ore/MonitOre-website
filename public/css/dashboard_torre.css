@@ -3,117 +3,112 @@
    1. TOKENS — cores, fontes e alturas dos gráficos.
    Espelham PALETA/FONTE_GRAFICO do <script> no dashboard_torre.html.
    ========================================================================== */
-:root {
-  --branco: var(--dash-texto);
-  --amarelo: var(--dash-destaque);
-  --amarelo-hover: var(--dash-destaque-hover);
-  --preto: #000000;
-  --verde: var(--dash-normal);
-  --vermelho: var(--dash-critico);
-  --azul: #3498db;
-  --roxo: #c49af5;
-  --cinza: var(--dash-texto-secundario);
-  --cinza-sub: var(--dash-texto-secundario);
+:root {  /* aplica o estilo ao elemento/seletor :root. */
+  --branco: #ffffff;  /* define --branco para este elemento. */
+  --amarelo: #ffd741;  /* define --amarelo para este elemento. */
+  --amarelo-hover: #ecbe10;  /* define --amarelo-hover para este elemento. */
+  --preto: #000000;  /* define --preto para este elemento. */
+  --verde: #3ddc57;  /* define --verde para este elemento. */
+  --vermelho: #ff4d4d;  /* define --vermelho para este elemento. */
+  --azul: #3498db;  /* define --azul para este elemento. */
+  --roxo: #c49af5;  /* define --roxo para este elemento. */
+  --cinza: #8f8e8e;  /* define --cinza para este elemento. */
+  --cinza-sub: #b7b7b7;  /* define --cinza-sub para este elemento. */
 
-  --fundo: var(--dash-fundo);
-  --fundo-card: var(--dash-card);
-  --fundo-controle: var(--dash-controle);
-  --borda: var(--dash-borda);
-  --borda-controle: var(--dash-borda-controle);
-  --texto: var(--dash-texto);
-  --texto-secundario: var(--dash-texto-secundario);
+  --fundo: #121212;  /* define --fundo para este elemento. */
+  --fundo-card: #1c1c1c;  /* define --fundo-card para este elemento. */
+  --fundo-controle: #1a1a1a;  /* define --fundo-controle para este elemento. */
+  --borda: #333333;  /* define --borda para este elemento. */
+  --borda-controle: #444444;  /* define --borda-controle para este elemento. */
+  --texto: #f2f2f2;  /* define --texto para este elemento. */
+  --texto-secundario: #aaaaaa;  /* define --texto-secundario para este elemento. */
 
-  --fs-titulo-pagina: 20px;
-  --fs-titulo-secao: 16px;
-  --fs-corpo: 14px;
-  --fs-controle: 13px;
-  --fs-detalhe: 12px;
-  --fs-metrica: 32px;
-  --fs-kpi: 30px;
-  --fs-badge: 12px;
-  --fs-tag: 11px;
-  --fs-icone: 20px;
-  --fs-icone-menu: 22px;
+  --fs-titulo-pagina: 20px;  /* define --fs-titulo-pagina para este elemento. */
+  --fs-titulo-secao: 16px;  /* define --fs-titulo-secao para este elemento. */
+  --fs-corpo: 14px;  /* define --fs-corpo para este elemento. */
+  --fs-controle: 13px;  /* define --fs-controle para este elemento. */
+  --fs-detalhe: 12px;  /* define --fs-detalhe para este elemento. */
+  --fs-metrica: 32px;  /* define --fs-metrica para este elemento. */
+  --fs-kpi: 30px;  /* define --fs-kpi para este elemento. */
+  --fs-badge: 12px;  /* define --fs-badge para este elemento. */
+  --fs-tag: 11px;  /* define --fs-tag para este elemento. */
+  --fs-icone: 20px;  /* define --fs-icone para este elemento. */
+  --fs-icone-menu: 22px;  /* define --fs-icone-menu para este elemento. */
 
   /* Alturas dos gráficos: o Chart.js mede o container, então ele precisa de altura definida */
-  --altura-grafico-linha: 320px;
-  --altura-grafico-barra: 280px;
-  --altura-grafico-painel: 245px;
-}
+  --altura-grafico-linha: 320px;  /* define --altura-grafico-linha para este elemento. */
+  --altura-grafico-barra: 280px;  /* define --altura-grafico-barra para este elemento. */
+  --altura-grafico-painel: 245px;  /* define --altura-grafico-painel para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* ==========================================================================
    2. BASE E LAYOUT — fundo da página e coluna central do dashboard.
    A sidebar fica em tela_cadastro.css e não é alterada aqui.
    ========================================================================== */
-body {
-  background-color: var(--fundo);
-  color: var(--branco);
-}
+body {  /* aplica o estilo ao elemento/seletor body. */
+  background-color: var(--fundo);  /* define background-color para este elemento. */
+  color: var(--branco);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout {
-  padding: 20px !important;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background-color: var(--fundo);
-  color: var(--texto);
-  font-size: var(--fs-corpo);
-}
+.conteudo_layout {  /* aplica o estilo ao elemento/seletor .conteudo_layout. */
+  padding: 20px !important;  /* define padding para este elemento. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  gap: 20px;  /* define gap para este elemento. */
+  background-color: var(--fundo);  /* define background-color para este elemento. */
+  color: var(--texto);  /* define color para este elemento. */
+  font-size: var(--fs-corpo);  /* define font-size para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout h2 {
-  margin: 0;
-  font-size: var(--fs-titulo-pagina);
-  font-weight: 700;
-  line-height: 1.3;
-}
+.conteudo_layout h2 {  /* aplica o estilo ao elemento/seletor .conteudo_layout h2. */
+  margin: 0;  /* define margin para este elemento. */
+  font-size: var(--fs-titulo-pagina);  /* define font-size para este elemento. */
+  font-weight: 700;  /* define font-weight para este elemento. */
+  line-height: 1.3;  /* define line-height para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout h3 {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-titulo-secao);
-  font-weight: 600;
-}
+.conteudo_layout h3 {  /* aplica o estilo ao elemento/seletor .conteudo_layout h3. */
+  margin: 0;  /* define margin para este elemento. */
+  display: flex;  /* define display para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  gap: 8px;  /* define gap para este elemento. */
+  font-size: var(--fs-titulo-secao);  /* define font-size para este elemento. */
+  font-weight: 600;  /* define font-weight para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout p {
-  margin: 0;
-  font-size: var(--fs-corpo);
-  line-height: 1.5;
-}
+.conteudo_layout p {  /* aplica o estilo ao elemento/seletor .conteudo_layout p. */
+  margin: 0;  /* define margin para este elemento. */
+  font-size: var(--fs-corpo);  /* define font-size para este elemento. */
+  line-height: 1.5;  /* define line-height para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout .texto_secundario {
-  color: var(--cinza);
-}
+.conteudo_layout .texto_secundario {  /* aplica o estilo ao elemento/seletor .conteudo_layout .texto_secundario. */
+  color: var(--cinza);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout .status_online {
-  color: var(--verde);
-  font-weight: 600;
-}
+.conteudo_layout .sub_texto {  /* aplica o estilo ao elemento/seletor .conteudo_layout .sub_texto. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  font-weight: 400;  /* define font-weight para este elemento. */
+  color: var(--cinza);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_layout .sub_texto {
-  font-size: var(--fs-detalhe);
-  font-weight: 400;
-  color: var(--cinza);
-}
-
-.btn-notificacao {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  position: fixed;
-  top: 12px;
-  right: 16px;
-  z-index: 9999;
-  background-color: transparent;
-  border: none;
-  border-radius: 5px;
-  color: var(--branco);
-  cursor: pointer;
-}
+.btn-notificacao {  /* aplica o estilo ao elemento/seletor .btn-notificacao. */
+  display: none;  /* define display para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  justify-content: center;  /* define justify-content para este elemento. */
+  width: 42px;  /* define width para este elemento. */
+  height: 42px;  /* define height para este elemento. */
+  padding: 0;  /* define padding para este elemento. */
+  position: fixed;  /* define position para este elemento. */
+  top: 12px;  /* define top para este elemento. */
+  right: 16px;  /* define right para este elemento. */
+  z-index: 9999;  /* define z-index para este elemento. */
+  background-color: transparent;  /* define background-color para este elemento. */
+  border: none;  /* define border para este elemento. */
+  border-radius: 5px;  /* define border-radius para este elemento. */
+  color: var(--branco);  /* define color para este elemento. */
+  cursor: pointer;  /* define cursor para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* .btn-notificacao .icone-sino {
   color: var(--branco);
@@ -126,372 +121,372 @@ body {
   display: none;
 } */
 
-.container_1_dash {
-  display: flex;
-  width: 100%;
-  border-radius: 5px;
-  align-items: center;
-}
+.container_1_dash {  /* aplica o estilo ao elemento/seletor .container_1_dash. */
+  display: flex;  /* define display para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+  border-radius: 5px;  /* define border-radius para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.container_1_dash img {
-  height: 80px;
-  width: auto;
-  padding: 20px;
-}
+.container_1_dash img {  /* aplica o estilo ao elemento/seletor .container_1_dash img. */
+  height: 80px;  /* define height para este elemento. */
+  width: auto;  /* define width para este elemento. */
+  padding: 20px;  /* define padding para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.conteudo_grafico {
-  position: relative;
-  flex: none;
-  width: 100%;
-  height: var(--altura-grafico-linha);
-  margin-top: 10px;
-}
+.conteudo_grafico {  /* aplica o estilo ao elemento/seletor .conteudo_grafico. */
+  position: relative;  /* define position para este elemento. */
+  flex: none;  /* define flex para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+  height: var(--altura-grafico-linha);  /* define height para este elemento. */
+  margin-top: 10px;  /* define margin-top para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.textos {
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
-  gap: 4px;
-}
+.textos {  /* aplica o estilo ao elemento/seletor .textos. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  padding: 10px;  /* define padding para este elemento. */
+  gap: 4px;  /* define gap para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* ==========================================================================
    3. CARDS DE MÉTRICAS — CPU, RAM e Disco (valor, badge e detalhes).
    ========================================================================== */
-.container_metricas {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
+.container_metricas {  /* aplica o estilo ao elemento/seletor .container_metricas. */
+  display: grid;  /* define display para este elemento. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));  /* define grid-template-columns para este elemento. */
+  gap: 20px;  /* define gap para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.card_metrica {
-  background-color: var(--fundo-card);
-  border: 1px solid var(--borda);
-  border-radius: 5px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 12px;
-  min-width: 0;
-}
+.card_metrica {  /* aplica o estilo ao elemento/seletor .card_metrica. */
+  background-color: var(--fundo-card);  /* define background-color para este elemento. */
+  border: 1px solid var(--borda);  /* define border para este elemento. */
+  border-radius: 5px;  /* define border-radius para este elemento. */
+  padding: 15px;  /* define padding para este elemento. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  flex-wrap: wrap;  /* define flex-wrap para este elemento. */
+  gap: 12px;  /* define gap para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.topo_card_metrica {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--branco);
-  font-size: var(--fs-corpo);
-}
+.topo_card_metrica {  /* aplica o estilo ao elemento/seletor .topo_card_metrica. */
+  display: flex;  /* define display para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  gap: 8px;  /* define gap para este elemento. */
+  color: var(--branco);  /* define color para este elemento. */
+  font-size: var(--fs-corpo);  /* define font-size para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.corpo_card_metrica {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
+.corpo_card_metrica {  /* aplica o estilo ao elemento/seletor .corpo_card_metrica. */
+  display: flex;  /* define display para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  justify-content: space-between;  /* define justify-content para este elemento. */
+  gap: 14px;  /* define gap para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.lado_esquerdo {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
-}
+.lado_esquerdo {  /* aplica o estilo ao elemento/seletor .lado_esquerdo. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  gap: 8px;  /* define gap para este elemento. */
+  flex: 1;  /* define flex para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.valor_metrica {
-  font-size: var(--fs-metrica);
-  font-weight: 700;
-  color: var(--branco);
-  line-height: 1;
-}
+.valor_metrica {  /* aplica o estilo ao elemento/seletor .valor_metrica. */
+  font-size: var(--fs-metrica);  /* define font-size para este elemento. */
+  font-weight: 700;  /* define font-weight para este elemento. */
+  color: var(--branco);  /* define color para este elemento. */
+  line-height: 1;  /* define line-height para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.detalhes_metrica p {
-  font-size: var(--fs-detalhe);
-  color: var(--texto-secundario);
-  margin: 2px 0;
-}
+.detalhes_metrica p {  /* aplica o estilo ao elemento/seletor .detalhes_metrica p. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+  margin: 2px 0;  /* define margin para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.badge_status {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: var(--fs-badge);
-  width: fit-content;
-}
+.badge_status {  /* aplica o estilo ao elemento/seletor .badge_status. */
+  display: inline-block;  /* define display para este elemento. */
+  padding: 3px 8px;  /* define padding para este elemento. */
+  border-radius: 12px;  /* define border-radius para este elemento. */
+  font-size: var(--fs-badge);  /* define font-size para este elemento. */
+  width: fit-content;  /* define width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.badge_status.normal {
-  background-color: rgba(var(--dash-normal-rgb), 0.15);
-  color: var(--verde);
-}
+.badge_status.normal {  /* aplica o estilo ao elemento/seletor .badge_status.normal. */
+  background-color: rgba(61, 220, 87, 0.15);  /* define background-color para este elemento. */
+  color: var(--verde);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.badge_status.alerta {
-  background-color: rgba(var(--dash-atencao-rgb), 0.15);
-  color: var(--amarelo);
-}
+.badge_status.alerta {  /* aplica o estilo ao elemento/seletor .badge_status.alerta. */
+  background-color: rgba(255, 215, 65, 0.15);  /* define background-color para este elemento. */
+  color: var(--amarelo);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.badge_status.critico {
-  background-color: rgba(var(--dash-critico-rgb), 0.15);
-  color: var(--vermelho);
-}
+.badge_status.critico {  /* aplica o estilo ao elemento/seletor .badge_status.critico. */
+  background-color: rgba(255, 77, 77, 0.15);  /* define background-color para este elemento. */
+  color: var(--vermelho);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.divisor_vertical {
-  width: 1px;
-  height: 55px;
-  flex: 0 0 1px;
-  background-color: #3d3d3d;
-  margin: 0 15px;
-}
+.divisor_vertical {  /* aplica o estilo ao elemento/seletor .divisor_vertical. */
+  width: 1px;  /* define width para este elemento. */
+  height: 55px;  /* define height para este elemento. */
+  flex: 0 0 1px;  /* define flex para este elemento. */
+  background-color: #3d3d3d;  /* define background-color para este elemento. */
+  margin: 0 15px;  /* define margin para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.lado_direito {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1.2;
-  min-width: 0;
-}
+.lado_direito {  /* aplica o estilo ao elemento/seletor .lado_direito. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  gap: 6px;  /* define gap para este elemento. */
+  flex: 1.2;  /* define flex para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.linha_detalhe {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: var(--fs-detalhe);
-  color: var(--texto-secundario);
-}
+.linha_detalhe {  /* aplica o estilo ao elemento/seletor .linha_detalhe. */
+  display: flex;  /* define display para este elemento. */
+  justify-content: space-between;  /* define justify-content para este elemento. */
+  gap: 8px;  /* define gap para este elemento. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.linha_detalhe span:last-child {
-  color: var(--branco);
-  font-weight: 500;
-}
+.linha_detalhe span:last-child {  /* aplica o estilo ao elemento/seletor .linha_detalhe span:last-child. */
+  color: var(--branco);  /* define color para este elemento. */
+  font-weight: 500;  /* define font-weight para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* ==========================================================================
    4. GRÁFICOS — desempenho (linha) e alertas por componente (barras).
    Os containers têm altura definida para o Chart.js não esticar o canvas.
    ========================================================================== */
-.container_meio {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-  gap: 20px;
-}
+.container_meio {  /* aplica o estilo ao elemento/seletor .container_meio. */
+  display: grid;  /* define display para este elemento. */
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);  /* define grid-template-columns para este elemento. */
+  gap: 20px;  /* define gap para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.card_grafico,
-.card_alertas_componente,
-.container_tabela {
-  background-color: var(--fundo-card);
-  border: 1px solid var(--borda);
-  border-radius: 5px;
-  padding: 15px;
-  min-width: 0;
-}
+.card_grafico,  /* declara .card_grafico,. */
+.card_alertas_componente,  /* declara .card_alertas_componente,. */
+.container_tabela {  /* aplica o estilo ao elemento/seletor .container_tabela. */
+  background-color: var(--fundo-card);  /* define background-color para este elemento. */
+  border: 1px solid var(--borda);  /* define border para este elemento. */
+  border-radius: 5px;  /* define border-radius para este elemento. */
+  padding: 15px;  /* define padding para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.card_grafico {
-  display: flex;
-  flex-direction: column;
-}
+.card_grafico {  /* aplica o estilo ao elemento/seletor .card_grafico. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.card_alertas_componente {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.card_alertas_componente {  /* aplica o estilo ao elemento/seletor .card_alertas_componente. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  flex-wrap: wrap;  /* define flex-wrap para este elemento. */
+  gap: 12px;  /* define gap para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.card_alertas_componente > .card_componentes {
-  margin: auto;
-}
+.card_alertas_componente > .card_componentes {  /* aplica o estilo ao elemento/seletor .card_alertas_componente > .card_componentes. */
+  margin: auto;  /* define margin para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.card_componentes {
-  position: relative;
-  flex: none;
-  width: 100%;
-  min-width: 0;
-  height: var(--altura-grafico-barra);
-  box-sizing: border-box;
-}
+.card_componentes {  /* aplica o estilo ao elemento/seletor .card_componentes. */
+  position: relative;  /* define position para este elemento. */
+  flex: none;  /* define flex para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+  height: var(--altura-grafico-barra);  /* define height para este elemento. */
+  box-sizing: border-box;  /* define box-sizing para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* O Chart.js define largura e altura inline; não sobrescrever com !important */
-#graficoDesempenho,
-#graficoComponentes,
-#graficoAlertasLimite {
-  display: block;
-  width: 100%;
-}
+#graficoDesempenho,  /* declara #graficoDesempenho,. */
+#graficoComponentes,  /* declara #graficoComponentes,. */
+#graficoAlertasLimite {  /* aplica o estilo ao elemento/seletor #graficoAlertasLimite. */
+  display: block;  /* define display para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.item_alerta_barra {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-corpo);
-}
+.item_alerta_barra {  /* aplica o estilo ao elemento/seletor .item_alerta_barra. */
+  display: flex;  /* define display para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  gap: 10px;  /* define gap para este elemento. */
+  font-size: var(--fs-corpo);  /* define font-size para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.barra {
-  background-color: var(--borda);
-  flex: 1;
-  height: 8px;
-  border-radius: 4px;
-  overflow: hidden;
-}
+.barra {  /* aplica o estilo ao elemento/seletor .barra. */
+  background-color: var(--borda);  /* define background-color para este elemento. */
+  flex: 1;  /* define flex para este elemento. */
+  height: 8px;  /* define height para este elemento. */
+  border-radius: 4px;  /* define border-radius para este elemento. */
+  overflow: hidden;  /* define overflow para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.progresso {
-  background-color: var(--amarelo);
-  height: 100%;
-}
+.progresso {  /* aplica o estilo ao elemento/seletor .progresso. */
+  background-color: var(--amarelo);  /* define background-color para este elemento. */
+  height: 100%;  /* define height para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.container_tabela {
-  display: flex;
-  flex-direction: column;
-}
+.container_tabela {  /* aplica o estilo ao elemento/seletor .container_tabela. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.topo_tabela {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
-}
+.topo_tabela {  /* aplica o estilo ao elemento/seletor .topo_tabela. */
+  display: flex;  /* define display para este elemento. */
+  justify-content: space-between;  /* define justify-content para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  flex-wrap: wrap;  /* define flex-wrap para este elemento. */
+  gap: 10px;  /* define gap para este elemento. */
+  margin-bottom: 12px;  /* define margin-bottom para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.sub_texto {
-  font-size: var(--fs-detalhe);
-  color: var(--cinza);
-  font-weight: 400;
-}
+.sub_texto {  /* aplica o estilo ao elemento/seletor .sub_texto. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  color: var(--cinza);  /* define color para este elemento. */
+  font-weight: 400;  /* define font-weight para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-corpo);
-}
+table {  /* aplica o estilo ao elemento/seletor table. */
+  width: 100%;  /* define width para este elemento. */
+  border-collapse: collapse;  /* define border-collapse para este elemento. */
+  font-size: var(--fs-corpo);  /* define font-size para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-th,
-td {
-  padding: 10px;
-  text-align: left;
-  border-bottom: 1px solid var(--borda);
-}
+th,  /* declara th,. */
+td {  /* aplica o estilo ao elemento/seletor td. */
+  padding: 10px;  /* define padding para este elemento. */
+  text-align: left;  /* define text-align para este elemento. */
+  border-bottom: 1px solid var(--borda);  /* define border-bottom para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-th {
-  color: var(--texto-secundario);
-}
+th {  /* aplica o estilo ao elemento/seletor th. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.tag_alerta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--fs-tag);
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--amarelo);
-  color: var(--amarelo);
-  background-color: rgba(var(--dash-atencao-rgb), 0.08);
-}
+.tag_alerta {  /* aplica o estilo ao elemento/seletor .tag_alerta. */
+  display: inline-flex;  /* define display para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  gap: 4px;  /* define gap para este elemento. */
+  font-size: var(--fs-tag);  /* define font-size para este elemento. */
+  font-weight: 700;  /* define font-weight para este elemento. */
+  padding: 2px 8px;  /* define padding para este elemento. */
+  border-radius: 12px;  /* define border-radius para este elemento. */
+  border: 1px solid var(--amarelo);  /* define border para este elemento. */
+  color: var(--amarelo);  /* define color para este elemento. */
+  background-color: rgba(255, 215, 65, 0.08);  /* define background-color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.tag_alerta.critico {
-  border-color: var(--vermelho) !important;
-  color: var(--vermelho) !important;
-  background-color: rgba(var(--dash-critico-rgb), 0.12) !important;
-}
+.tag_alerta.critico {  /* aplica o estilo ao elemento/seletor .tag_alerta.critico. */
+  border-color: var(--vermelho) !important;  /* define border-color para este elemento. */
+  color: var(--vermelho) !important;  /* define color para este elemento. */
+  background-color: rgba(255, 77, 77, 0.12) !important;  /* define background-color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.btn_ver_todos {
-  background: transparent;
-  border: 1px solid var(--amarelo);
-  color: var(--amarelo);
-  padding: 5px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-}
+.btn_ver_todos {  /* aplica o estilo ao elemento/seletor .btn_ver_todos. */
+  background: transparent;  /* define background para este elemento. */
+  border: 1px solid var(--amarelo);  /* define border para este elemento. */
+  color: var(--amarelo);  /* define color para este elemento. */
+  padding: 5px 10px;  /* define padding para este elemento. */
+  border-radius: 4px;  /* define border-radius para este elemento. */
+  cursor: pointer;  /* define cursor para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-#img_historico {
-  height: 20px;
-  width: 30px;
-}
+#img_historico {  /* aplica o estilo ao elemento/seletor #img_historico. */
+  height: 20px;  /* define height para este elemento. */
+  width: 30px;  /* define width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* Os três filtros do gráfico de desempenho (dia, hora e componente)
    compartilham o mesmo padrão de controle. */
-#filtroGrafico,
-#filtroDiaDesempenho,
-#filtroHoraDesempenho {
-  background-color: var(--fundo-controle);
-  color: var(--branco);
-  border: 1px solid var(--borda-controle);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: var(--fs-controle);
-  font-family: inherit;
-  cursor: pointer;
-  color-scheme: dark;
-  max-width: 100%;
-}
+#filtroGrafico,  /* declara #filtroGrafico,. */
+#filtroDiaDesempenho,  /* declara #filtroDiaDesempenho,. */
+#filtroHoraDesempenho {  /* aplica o estilo ao elemento/seletor #filtroHoraDesempenho. */
+  background-color: var(--fundo-controle);  /* define background-color para este elemento. */
+  color: var(--branco);  /* define color para este elemento. */
+  border: 1px solid var(--borda-controle);  /* define border para este elemento. */
+  padding: 6px 12px;  /* define padding para este elemento. */
+  border-radius: 6px;  /* define border-radius para este elemento. */
+  font-size: var(--fs-controle);  /* define font-size para este elemento. */
+  font-family: inherit;  /* define font-family para este elemento. */
+  cursor: pointer;  /* define cursor para este elemento. */
+  color-scheme: dark;  /* define color-scheme para este elemento. */
+  max-width: 100%;  /* define max-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-#filtroDiaDesempenho {
-  min-width: 150px;
-}
+#filtroDiaDesempenho {  /* aplica o estilo ao elemento/seletor #filtroDiaDesempenho. */
+  min-width: 150px;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-#filtroHoraDesempenho {
-  min-width: 130px;
-}
+#filtroHoraDesempenho {  /* aplica o estilo ao elemento/seletor #filtroHoraDesempenho. */
+  min-width: 130px;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-#filtroGrafico:focus,
-#filtroDiaDesempenho:focus,
-#filtroHoraDesempenho:focus {
-  outline: none;
-  border-color: var(--amarelo);
-}
+#filtroGrafico:focus,  /* define #filtroGrafico para este elemento. */
+#filtroDiaDesempenho:focus,  /* define #filtroDiaDesempenho para este elemento. */
+#filtroHoraDesempenho:focus {  /* aplica o estilo ao elemento/seletor #filtroHoraDesempenho:focus. */
+  outline: none;  /* define outline para este elemento. */
+  border-color: var(--amarelo);  /* define border-color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* Aviso de que o dia atual veio dos dados simulados do modo local. */
-.dia-exemplo-desempenho {
-  flex: 0 0 auto;
-  color: var(--amarelo);
-  font-size: 12px;
-  white-space: nowrap;
-}
+.dia-exemplo-desempenho {  /* aplica o estilo ao elemento/seletor .dia-exemplo-desempenho. */
+  flex: 0 0 auto;  /* define flex para este elemento. */
+  color: var(--amarelo);  /* define color para este elemento. */
+  font-size: 12px;  /* define font-size para este elemento. */
+  white-space: nowrap;  /* define white-space para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.dia-exemplo-desempenho[hidden] {
-  display: none;
-}
+.dia-exemplo-desempenho[hidden] {  /* aplica o estilo ao elemento/seletor .dia-exemplo-desempenho[hidden]. */
+  display: none;  /* define display para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* Mantém os controles lado a lado e deixa eles quebrarem em linhas se o
    cabeçalho ficar estreito, sem cobrir o canvas. */
-.filtros-desempenho {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
+.filtros-desempenho {  /* aplica o estilo ao elemento/seletor .filtros-desempenho. */
+  display: flex;  /* define display para este elemento. */
+  flex-wrap: wrap;  /* define flex-wrap para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  gap: 10px;  /* define gap para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-#div-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 10px;
-}
+#div-header {  /* aplica o estilo ao elemento/seletor #div-header. */
+  display: flex;  /* define display para este elemento. */
+  justify-content: space-between;  /* define justify-content para este elemento. */
+  align-items: center;  /* define align-items para este elemento. */
+  flex-wrap: wrap;  /* define flex-wrap para este elemento. */
+  gap: 10px;  /* define gap para este elemento. */
+  margin-bottom: 10px;  /* define margin-bottom para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* ==========================================================================
    5. PAINEL DE ALERTAS DIÁRIOS — gráfico de linhas, filtros e KPIs.
    ========================================================================== */
-.painel-alertas-limite {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(230px, 0.9fr);
-  gap: 22px;
-  width: 100%;
-  align-items: stretch;
-}
+.painel-alertas-limite {  /* aplica o estilo ao elemento/seletor .painel-alertas-limite. */
+  display: grid;  /* define display para este elemento. */
+  grid-template-columns: minmax(0, 3fr) minmax(230px, 0.9fr);  /* define grid-template-columns para este elemento. */
+  gap: 22px;  /* define gap para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+  align-items: stretch;  /* define align-items para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.grafico-alertas-limite,
-.kpi-alertas-limite {
-  background: linear-gradient(145deg, #222 0%, var(--dash-card) 100%);
-  border: 1px solid var(--borda-controle);
-  border-radius: 8px;
-  min-width: 0;
-  box-sizing: border-box;
-}
+.grafico-alertas-limite,  /* declara .grafico-alertas-limite,. */
+.kpi-alertas-limite {  /* aplica o estilo ao elemento/seletor .kpi-alertas-limite. */
+  background: linear-gradient(145deg, #222 0%, #1b1b1b 100%);  /* define background para este elemento. */
+  border: 1px solid var(--borda-controle);  /* define border para este elemento. */
+  border-radius: 8px;  /* define border-radius para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+  box-sizing: border-box;  /* define box-sizing para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.grafico-alertas-limite {
-  padding: 14px 16px 10px;
-}
+.grafico-alertas-limite {  /* aplica o estilo ao elemento/seletor .grafico-alertas-limite. */
+  padding: 14px 16px 10px;  /* define padding para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /*
  * IMPORTANTE: cadastro_torre.css tem uma regra GLOBAL `header` que aplica
@@ -500,349 +495,312 @@ th {
  * quebram em várias linhas o conteúdo vaza dos 80px e cobre a legenda/o gráfico.
  * Por isso altura/largura/margem são declaradas explicitamente aqui.
  */
-.cabecalho-alertas-limite {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding-bottom: 12px;
-  box-sizing: border-box;
-  flex: 0 0 auto;
-  border-bottom: 1px solid var(--borda);
-}
+.cabecalho-alertas-limite {  /* aplica o estilo ao elemento/seletor .cabecalho-alertas-limite. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  align-items: stretch;  /* define align-items para este elemento. */
+  gap: 12px;  /* define gap para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+  height: auto;  /* define height para este elemento. */
+  min-height: 0;  /* define min-height para este elemento. */
+  margin: 0;  /* define margin para este elemento. */
+  padding-bottom: 12px;  /* define padding-bottom para este elemento. */
+  box-sizing: border-box;  /* define box-sizing para este elemento. */
+  flex: 0 0 auto;  /* define flex para este elemento. */
+  border-bottom: 1px solid var(--borda);  /* define border-bottom para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.titulo-alertas-limite h3 {
-  margin: 0 0 5px;
-  font-size: var(--fs-titulo-secao);
-  font-weight: 600;
-}
+.titulo-alertas-limite h3 {  /* aplica o estilo ao elemento/seletor .titulo-alertas-limite h3. */
+  margin: 0 0 5px;  /* define margin para este elemento. */
+  font-size: var(--fs-titulo-secao);  /* define font-size para este elemento. */
+  font-weight: 600;  /* define font-weight para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.titulo-alertas-limite h3 i {
-  color: var(--amarelo);
-  margin-right: 7px;
-}
+.titulo-alertas-limite h3 i {  /* aplica o estilo ao elemento/seletor .titulo-alertas-limite h3 i. */
+  color: var(--amarelo);  /* define color para este elemento. */
+  margin-right: 7px;  /* define margin-right para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.titulo-alertas-limite p {
-  margin: 0;
-  color: var(--texto-secundario);
-  font-size: var(--fs-detalhe);
-}
+.titulo-alertas-limite p {  /* aplica o estilo ao elemento/seletor .titulo-alertas-limite p. */
+  margin: 0;  /* define margin para este elemento. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* Os filtros do histórico usam exatamente o mesmo padrão dos filtros do
    gráfico acima: mesma grid, mesmos campos e mesmos breakpoint's. */
-.filtros-alertas-limite,
-.filtros-historico {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-  align-items: end;
-  width: 100%;
-  min-width: 0;
-}
+.filtros-alertas-limite,  /* declara .filtros-alertas-limite,. */
+.filtros-historico {  /* aplica o estilo ao elemento/seletor .filtros-historico. */
+  display: grid;  /* define display para este elemento. */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));  /* define grid-template-columns para este elemento. */
+  gap: 10px;  /* define gap para este elemento. */
+  align-items: end;  /* define align-items para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.filtros-historico {
-  margin: 14px 0;
-}
+.filtros-historico {  /* aplica o estilo ao elemento/seletor .filtros-historico. */
+  margin: 14px 0;  /* define margin para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.filtros-alertas-limite label,
-.filtros-historico label {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-  max-width: 100%;
-  color: var(--texto-secundario);
-  font-size: var(--fs-detalhe);
-}
+.filtros-alertas-limite label,  /* declara .filtros-alertas-limite label,. */
+.filtros-historico label {  /* aplica o estilo ao elemento/seletor .filtros-historico label. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+  gap: 5px;  /* define gap para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+  max-width: 100%;  /* define max-width para este elemento. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.filtros-alertas-limite select,
-.filtros-alertas-limite input,
-.filtros-historico select,
-.filtros-historico input {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 29px;
-  box-sizing: border-box;
-  color: var(--texto);
-  background: var(--fundo-controle);
-  border: 1px solid var(--borda-controle);
-  border-radius: 4px;
-  padding: 5px 7px;
-  font: inherit;
-  color-scheme: dark;
-}
+.filtros-alertas-limite select,  /* declara .filtros-alertas-limite select,. */
+.filtros-alertas-limite input,  /* declara .filtros-alertas-limite input,. */
+.filtros-historico select,  /* declara .filtros-historico select,. */
+.filtros-historico input {  /* aplica o estilo ao elemento/seletor .filtros-historico input. */
+  width: 100%;  /* define width para este elemento. */
+  min-width: 0;  /* define min-width para este elemento. */
+  max-width: 100%;  /* define max-width para este elemento. */
+  min-height: 29px;  /* define min-height para este elemento. */
+  box-sizing: border-box;  /* define box-sizing para este elemento. */
+  color: var(--texto);  /* define color para este elemento. */
+  background: var(--fundo-controle);  /* define background para este elemento. */
+  border: 1px solid var(--borda-controle);  /* define border para este elemento. */
+  border-radius: 4px;  /* define border-radius para este elemento. */
+  padding: 5px 7px;  /* define padding para este elemento. */
+  font: inherit;  /* define font para este elemento. */
+  color-scheme: dark;  /* define color-scheme para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.btn-aplicar-periodo {
-  min-height: 29px;
-  box-sizing: border-box;
-  color: var(--texto);
-  background: var(--fundo-controle);
-  border: 1px solid var(--borda-controle);
-  border-radius: 4px;
-  padding: 5px 12px;
-  font: inherit;
-  cursor: pointer;
-}
+.btn-aplicar-periodo {  /* aplica o estilo ao elemento/seletor .btn-aplicar-periodo. */
+  min-height: 29px;  /* define min-height para este elemento. */
+  box-sizing: border-box;  /* define box-sizing para este elemento. */
+  color: var(--texto);  /* define color para este elemento. */
+  background: var(--fundo-controle);  /* define background para este elemento. */
+  border: 1px solid var(--borda-controle);  /* define border para este elemento. */
+  border-radius: 4px;  /* define border-radius para este elemento. */
+  padding: 5px 12px;  /* define padding para este elemento. */
+  font: inherit;  /* define font para este elemento. */
+  cursor: pointer;  /* define cursor para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.btn-aplicar-periodo:hover {
-  border-color: var(--amarelo);
-  color: var(--amarelo);
-}
+.btn-aplicar-periodo:hover {  /* aplica o estilo ao elemento/seletor .btn-aplicar-periodo:hover. */
+  border-color: var(--amarelo);  /* define border-color para este elemento. */
+  color: var(--amarelo);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* A legenda é a nativa do Chart.js (desenhada dentro do canvas). O container
    só precisa ter altura definida para o Chart.js calcular o espaço da legenda
    e o da área de plotagem sem sobrepor as linhas. */
-.canvas-alertas-limite {
-  height: var(--altura-grafico-painel);
-  position: relative;
-  width: 100%;
-}
+.canvas-alertas-limite {  /* aplica o estilo ao elemento/seletor .canvas-alertas-limite. */
+  height: var(--altura-grafico-painel);  /* define height para este elemento. */
+  position: relative;  /* define position para este elemento. */
+  width: 100%;  /* define width para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-alertas-limite {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-}
+.kpi-alertas-limite {  /* aplica o estilo ao elemento/seletor .kpi-alertas-limite. */
+  padding: 16px;  /* define padding para este elemento. */
+  display: flex;  /* define display para este elemento. */
+  flex-direction: column;  /* define flex-direction para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-alertas-limite h3 {
-  margin: 0;
-  font-size: var(--fs-titulo-secao);
-  font-weight: 600;
-}
+.kpi-alertas-limite h3 {  /* aplica o estilo ao elemento/seletor .kpi-alertas-limite h3. */
+  margin: 0;  /* define margin para este elemento. */
+  font-size: var(--fs-titulo-secao);  /* define font-size para este elemento. */
+  font-weight: 600;  /* define font-weight para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-total-alertas {
-  color: var(--amarelo);
-  font-size: var(--fs-kpi);
-  line-height: 1.3;
-  font-weight: 700;
-  margin-top: 12px;
-}
+.kpi-total-alertas {  /* aplica o estilo ao elemento/seletor .kpi-total-alertas. */
+  color: var(--amarelo);  /* define color para este elemento. */
+  font-size: var(--fs-kpi);  /* define font-size para este elemento. */
+  line-height: 1.3;  /* define line-height para este elemento. */
+  font-weight: 700;  /* define font-weight para este elemento. */
+  margin-top: 12px;  /* define margin-top para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-alertas-limite > p {
-  margin: 2px 0 18px;
-  font-size: var(--fs-detalhe);
-  color: var(--texto);
-}
+.kpi-alertas-limite > p {  /* aplica o estilo ao elemento/seletor .kpi-alertas-limite > p. */
+  margin: 2px 0 18px;  /* define margin para este elemento. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  color: var(--texto);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-lista-componentes {
-  border-top: 1px solid var(--borda-controle);
-  border-bottom: 1px solid var(--borda-controle);
-  padding: 10px 0;
-  display: grid;
-  gap: 9px;
-}
+.kpi-lista-componentes {  /* aplica o estilo ao elemento/seletor .kpi-lista-componentes. */
+  border-top: 1px solid var(--borda-controle);  /* define border-top para este elemento. */
+  border-bottom: 1px solid var(--borda-controle);  /* define border-bottom para este elemento. */
+  padding: 10px 0;  /* define padding para este elemento. */
+  display: grid;  /* define display para este elemento. */
+  gap: 9px;  /* define gap para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-lista-componentes div {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-detalhe);
-  color: var(--texto-secundario);
-}
+.kpi-lista-componentes div {  /* aplica o estilo ao elemento/seletor .kpi-lista-componentes div. */
+  display: flex;  /* define display para este elemento. */
+  justify-content: space-between;  /* define justify-content para este elemento. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-lista-componentes strong {
-  color: var(--texto);
-  font-weight: 500;
-}
+.kpi-lista-componentes strong {  /* aplica o estilo ao elemento/seletor .kpi-lista-componentes strong. */
+  color: var(--texto);  /* define color para este elemento. */
+  font-weight: 500;  /* define font-weight para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-.kpi-alertas-limite footer {
-  margin-top: 12px;
-  font-size: var(--fs-detalhe);
-  line-height: 1.8;
-  color: var(--texto-secundario);
-}
+.kpi-alertas-limite footer {  /* aplica o estilo ao elemento/seletor .kpi-alertas-limite footer. */
+  margin-top: 12px;  /* define margin-top para este elemento. */
+  font-size: var(--fs-detalhe);  /* define font-size para este elemento. */
+  line-height: 1.8;  /* define line-height para este elemento. */
+  color: var(--texto-secundario);  /* define color para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
 /* ==========================================================================
    6. TABELA DE HISTÓRICO —scroll horizontal em telas pequenas.
    ========================================================================== */
-.tabelaResponsividade {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
+.tabelaResponsividade {  /* aplica o estilo ao elemento/seletor .tabelaResponsividade. */
+  width: 100%;  /* define width para este elemento. */
+  overflow-x: auto;  /* define overflow-x para este elemento. */
+  -webkit-overflow-scrolling: touch;  /* define -webkit-overflow-scrolling para este elemento. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-@media (max-width: 1100px) {
-  :root {
-    --altura-grafico-linha: 300px;
-    --altura-grafico-barra: 260px;
-    --altura-grafico-painel: 230px;
-  }
+@media (max-width: 1100px) {  /* abre a regra responsiva/animação para os elementos abaixo. */
+  :root {  /* aplica o estilo ao elemento/seletor :root. */
+    --altura-grafico-linha: 300px;  /* define --altura-grafico-linha para este elemento. */
+    --altura-grafico-barra: 260px;  /* define --altura-grafico-barra para este elemento. */
+    --altura-grafico-painel: 230px;  /* define --altura-grafico-painel para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .container_meio {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .container_meio {  /* aplica o estilo ao elemento/seletor .container_meio. */
+    grid-template-columns: minmax(0, 1fr);  /* define grid-template-columns para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .painel-alertas-limite {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .painel-alertas-limite {  /* aplica o estilo ao elemento/seletor .painel-alertas-limite. */
+    grid-template-columns: minmax(0, 1fr);  /* define grid-template-columns para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .kpi-alertas-limite {
-    min-height: 210px;
-  }
-}
+  .kpi-alertas-limite {  /* aplica o estilo ao elemento/seletor .kpi-alertas-limite. */
+    min-height: 210px;  /* define min-height para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-@media (max-width: 900px) {
-  .container_metricas {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-}
+@media (max-width: 900px) {  /* abre a regra responsiva/animação para os elementos abaixo. */
+  .container_metricas {  /* aplica o estilo ao elemento/seletor .container_metricas. */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));  /* define grid-template-columns para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-@media (max-width: 768px) {
-  :root {
-    --altura-grafico-linha: 260px;
-    --altura-grafico-barra: 240px;
-    --altura-grafico-painel: 220px;
-  }
+@media (max-width: 768px) {  /* abre a regra responsiva/animação para os elementos abaixo. */
+  :root {  /* aplica o estilo ao elemento/seletor :root. */
+    --altura-grafico-linha: 260px;  /* define --altura-grafico-linha para este elemento. */
+    --altura-grafico-barra: 240px;  /* define --altura-grafico-barra para este elemento. */
+    --altura-grafico-painel: 220px;  /* define --altura-grafico-painel para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .btn-notificacao {
-    display: flex;
-  }
+  .btn-notificacao {  /* aplica o estilo ao elemento/seletor .btn-notificacao. */
+    display: flex;  /* define display para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .btn-notificacao .icone-sino {
-    display: none !important;
-  }
+  .btn-notificacao .icone-sino {  /* aplica o estilo ao elemento/seletor .btn-notificacao .icone-sino. */
+    display: none !important;  /* define display para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .btn-notificacao .icone-menu {
-    display: inline-block !important;
-  }
+  .btn-notificacao .icone-menu {  /* aplica o estilo ao elemento/seletor .btn-notificacao .icone-menu. */
+    display: inline-block !important;  /* define display para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .conteudo_layout {
-    padding: 12px !important;
-    gap: 16px;
-  }
+  .conteudo_layout {  /* aplica o estilo ao elemento/seletor .conteudo_layout. */
+    padding: 12px !important;  /* define padding para este elemento. */
+    gap: 16px;  /* define gap para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .container_1_dash img {
-    height: 60px;
-    padding: 10px;
-  }
+  .container_1_dash img {  /* aplica o estilo ao elemento/seletor .container_1_dash img. */
+    height: 60px;  /* define height para este elemento. */
+    padding: 10px;  /* define padding para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .textos {
-    padding: 6px;
-  }
+  .textos {  /* aplica o estilo ao elemento/seletor .textos. */
+    padding: 6px;  /* define padding para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .corpo_card_metrica {
-    gap: 10px;
-  }
+  .corpo_card_metrica {  /* aplica o estilo ao elemento/seletor .corpo_card_metrica. */
+    gap: 10px;  /* define gap para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  #div-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  #div-header {  /* aplica o estilo ao elemento/seletor #div-header. */
+    flex-direction: column;  /* define flex-direction para este elemento. */
+    align-items: flex-start;  /* define align-items para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .filtros-desempenho {
-    width: 100%;
-  }
+  .filtros-desempenho {  /* aplica o estilo ao elemento/seletor .filtros-desempenho. */
+    width: 100%;  /* define width para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  #filtroGrafico,
-  #filtroDiaDesempenho,
-  #filtroHoraDesempenho {
-    flex: 1 1 160px;
-    width: auto;
-    box-sizing: border-box;
-  }
+  #filtroGrafico,  /* declara #filtroGrafico,. */
+  #filtroDiaDesempenho,  /* declara #filtroDiaDesempenho,. */
+  #filtroHoraDesempenho {  /* aplica o estilo ao elemento/seletor #filtroHoraDesempenho. */
+    flex: 1 1 160px;  /* define flex para este elemento. */
+    width: auto;  /* define width para este elemento. */
+    box-sizing: border-box;  /* define box-sizing para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .tag_alerta .icone {
-    display: none;
-  }
+  .tag_alerta .icone {  /* aplica o estilo ao elemento/seletor .tag_alerta .icone. */
+    display: none;  /* define display para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .cabecalho-alertas-limite {
-    flex-direction: column;
-  }
+  .cabecalho-alertas-limite {  /* aplica o estilo ao elemento/seletor .cabecalho-alertas-limite. */
+    flex-direction: column;  /* define flex-direction para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .filtros-alertas-limite,
-  .filtros-historico {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    width: 100%;
-    min-width: 0;
-  }
+  .filtros-alertas-limite,  /* declara .filtros-alertas-limite,. */
+  .filtros-historico {  /* aplica o estilo ao elemento/seletor .filtros-historico. */
+    display: grid;  /* define display para este elemento. */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));  /* define grid-template-columns para este elemento. */
+    width: 100%;  /* define width para este elemento. */
+    min-width: 0;  /* define min-width para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .filtros-alertas-limite label,
-  .filtros-historico label {
-    width: 100%;
-    min-width: 0;
-  }
+  .filtros-alertas-limite label,  /* declara .filtros-alertas-limite label,. */
+  .filtros-historico label {  /* aplica o estilo ao elemento/seletor .filtros-historico label. */
+    width: 100%;  /* define width para este elemento. */
+    min-width: 0;  /* define min-width para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .filtros-alertas-limite select,
-  .filtros-alertas-limite input,
-  .filtros-historico select,
-  .filtros-historico input {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-}
+  .filtros-alertas-limite select,  /* declara .filtros-alertas-limite select,. */
+  .filtros-alertas-limite input,  /* declara .filtros-alertas-limite input,. */
+  .filtros-historico select,  /* declara .filtros-historico select,. */
+  .filtros-historico input {  /* aplica o estilo ao elemento/seletor .filtros-historico input. */
+    width: 100%;  /* define width para este elemento. */
+    min-width: 0;  /* define min-width para este elemento. */
+    max-width: 100%;  /* define max-width para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
+}  /* fecha o bloco de estilo iniciado acima. */
 
-@media (max-width: 600px) {
-  :root {
-    --altura-grafico-linha: 230px;
-    --altura-grafico-barra: 220px;
-    --altura-grafico-painel: 210px;
-  }
+@media (max-width: 600px) {  /* abre a regra responsiva/animação para os elementos abaixo. */
+  :root {  /* aplica o estilo ao elemento/seletor :root. */
+    --altura-grafico-linha: 230px;  /* define --altura-grafico-linha para este elemento. */
+    --altura-grafico-barra: 220px;  /* define --altura-grafico-barra para este elemento. */
+    --altura-grafico-painel: 210px;  /* define --altura-grafico-painel para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .conteudo_layout {
-    --fs-titulo-pagina: 18px;
-    --fs-titulo-secao: 15px;
-    --fs-metrica: 28px;
-    --fs-kpi: 26px;
-    padding: 10px !important;
-  }
+  .conteudo_layout {  /* aplica o estilo ao elemento/seletor .conteudo_layout. */
+    --fs-titulo-pagina: 18px;  /* define --fs-titulo-pagina para este elemento. */
+    --fs-titulo-secao: 15px;  /* define --fs-titulo-secao para este elemento. */
+    --fs-metrica: 28px;  /* define --fs-metrica para este elemento. */
+    --fs-kpi: 26px;  /* define --fs-kpi para este elemento. */
+    padding: 10px !important;  /* define padding para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .container_metricas {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .container_metricas {  /* aplica o estilo ao elemento/seletor .container_metricas. */
+    grid-template-columns: minmax(0, 1fr);  /* define grid-template-columns para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .grafico-alertas-limite {
-    padding: 12px;
-  }
+  .grafico-alertas-limite {  /* aplica o estilo ao elemento/seletor .grafico-alertas-limite. */
+    padding: 12px;  /* define padding para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  .filtros-alertas-limite,
-  .filtros-historico {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .filtros-alertas-limite,  /* declara .filtros-alertas-limite,. */
+  .filtros-historico {  /* aplica o estilo ao elemento/seletor .filtros-historico. */
+    grid-template-columns: minmax(0, 1fr);  /* define grid-template-columns para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
 
-  table {
-    min-width: 620px;
-  }
-}
-
-/* Acabamento da Suporte. Os grids, alturas e controles da sidebar são locais. */
-body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
-
-/* O cadastro aplica fundo !important à coluna de conteúdo. */
-.container_responsivo > main.conteudo_layout { background-color: var(--dash-fundo) !important; }
-
-/* Supera somente os paddings !important herdados do cadastro e da sidebar. */
-.container_responsivo > main,
-.container_responsivo > main.conteudo_com_controle_sidebar {
-  padding: var(--dash-padding-conteudo) !important;
-  gap: var(--dash-gap-secao);
-}
-
-:root {
-  --fs-titulo-pagina: var(--dash-fonte-titulo);
-  --fs-titulo-secao: var(--dash-fonte-painel);
-  --fs-corpo: var(--dash-fonte-corpo);
-  --fs-controle: var(--dash-fonte-corpo);
-  --fs-detalhe: var(--dash-fonte-detalhe);
-  --fs-metrica: var(--dash-fonte-kpi);
-  --fs-kpi: var(--dash-fonte-kpi);
-  --fs-badge: var(--dash-fonte-detalhe);
-  --fs-tag: var(--dash-fonte-detalhe);
-}
-.container_1_dash { background: var(--dash-gradiente-cabecalho); border: 1px solid #8b7100; border-left: 4px solid var(--dash-destaque); border-radius: var(--dash-raio-card); }
-.container_metricas, .container_meio, .painel-alertas-limite { gap: var(--dash-gap-painel); }
-.card_metrica, .card_grafico, .card_alertas_componente, .container_tabela, .grafico-alertas-limite, .kpi-alertas-limite { background: var(--dash-gradiente-card); border-radius: var(--dash-raio-card); border-color: var(--dash-borda); padding: var(--dash-padding-card); }
-.topo_card_metrica { font-size: var(--dash-fonte-rotulo); font-weight: 600; color: var(--dash-texto-rotulo); }
-.conteudo_layout table { font-size: var(--dash-fonte-detalhe); }
-.conteudo_layout th { padding: 10px 8px; font-weight: 500; }
-.conteudo_layout td { padding: 11px 8px; }
-.conteudo_layout tbody tr:hover { background: var(--dash-hover); }
-.btn_ver_todos, .btn-aplicar-periodo, .filtros-alertas-limite select, .filtros-alertas-limite input, .filtros-historico select, .filtros-historico input { border-radius: var(--dash-raio-controle); }
-/* Mantém a métrica legível sem modificar as alturas dos gráficos no mobile. */
-.conteudo_layout .valor_metrica, .conteudo_layout .kpi-total-alertas { font-size: var(--dash-fonte-kpi); }
-.conteudo_layout .textos h2 { font-size: var(--dash-fonte-titulo); }
+  table {  /* aplica o estilo ao elemento/seletor table. */
+    min-width: 620px;  /* define min-width para este elemento. */
+  }  /* fecha o bloco de estilo iniciado acima. */
+}  /* fecha o bloco de estilo iniciado acima. */

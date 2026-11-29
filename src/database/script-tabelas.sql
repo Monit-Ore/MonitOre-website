@@ -1,4 +1,4 @@
-CREATE DATABASE monitore;
+CREATE DATABASE IF NOT EXISTS monitore;
 USE monitore;
 
 -- ============================================================
@@ -111,11 +111,8 @@ CREATE TABLE limite_alerta (
         CHECK (limite_alerta_diario > 0)
 );
 
--- Para bancos já existentes:
--- ALTER TABLE PC_Industrial
---   DROP COLUMN limite_alerta_diario;  -- apenas se a coluna antiga tiver sido criada
--- ALTER TABLE limite_alerta
---   ADD COLUMN limite_alerta_diario INT UNSIGNED NOT NULL DEFAULT 10 AFTER critico;
+-- Script para banco novo: a coluna já nasce na CREATE TABLE acima.
+-- Não há ALTER TABLE aqui para não quebrar uma instalação limpa no Docker.
 
 
 -- ============================================================
@@ -170,7 +167,7 @@ CREATE TABLE permissionamento (
 -- ============================================================
 
 -- ============================================================
--- FABRICANTE
+-- FABRICANTE (id_empresa = 1)
 -- ============================================================
 
 INSERT INTO empresa (
@@ -188,7 +185,8 @@ VALUES (
 
 
 -- ============================================================
--- 2 MINERADORAS / CLIENTES
+-- 5 MINERADORAS / CLIENTES
+-- 4 com torres cadastradas e 1 sem torre (Serra Verde).
 -- ============================================================
 
 INSERT INTO empresa (
@@ -210,11 +208,32 @@ VALUES
     '08189185000100',
     'contato@csn.com.br',
     'Mineradora'
+),
+
+(
+    'Anglo American Mineracao Brasil Ltda.',
+    '00000000000201',
+    'contato@anglo.com.br',
+    'Mineradora'
+),
+
+(
+    'Samarco Mineracao S.A.',
+    '00000000000202',
+    'contato@samarco.com.br',
+    'Mineradora'
+),
+
+(
+    'Mineralacao Serra Verde S.A.',
+    '00000000000203',
+    'contato@serra-verde.com.br',
+    'Mineradora'
 );
 
 
 -- ============================================================
--- ENDEREÇOS
+-- ENDEREÇOS (1 por torre)
 -- ============================================================
 
 INSERT INTO endereco (
@@ -271,7 +290,7 @@ VALUES
     '36420000',
     'Avenida Industrial',
     '1500',
-    'Unidade Gerdau',
+    'Distrito Industrial',
     'Distrito Industrial',
     'Ouro Branco',
     'Minas Gerais'
@@ -335,10 +354,13 @@ VALUES
 -- id_empresa = 1
 --
 -- Mineradoras:
--- Vale = 2
--- CSN  = 3
+-- Vale        = 2  -> 3 torres
+-- CSN         = 3  -> 3 torres
+-- Anglo       = 4  -> 2 torres
+-- Samarco     = 5  -> 2 torres
+-- Serra Verde = 6  -> 0 torres
 --
--- 3 TORRES NO TOTAL
+-- 10 TORRES NO TOTAL
 -- ============================================================
 
 INSERT INTO torre (
@@ -351,10 +373,10 @@ INSERT INTO torre (
 )
 VALUES
 
--- VALE
+-- VALE (3)
 (
     'Torre Vale 01',
-    'Torre-Vale-01',
+    'TORRE-VALE-01',
     1,
     1,
     1,
@@ -363,29 +385,96 @@ VALUES
 
 (
     'Torre Vale 02',
-    'Torre-Vale-02',
+    'TORRE-VALE-02',
     1,
     1,
     2,
     2
 ),
 
--- CSN
 (
-    'Torre CSN 01',
-    'Torre-CSN-01',
+    'Torre Vale 03',
+    'TORRE-VALE-03',
     1,
     1,
     3,
+    2
+),
+
+-- CSN (3)
+(
+    'Torre CSN 01',
+    'TORRE-CSN-01',
+    1,
+    1,
+    4,
     3
+),
+
+(
+    'Torre CSN 02',
+    'TORRE-CSN-02',
+    1,
+    1,
+    5,
+    3
+),
+
+(
+    'Torre CSN 03',
+    'TORRE-CSN-03',
+    1,
+    1,
+    6,
+    3
+),
+
+-- ANGLO AMERICAN (2)
+(
+    'Torre Anglo 01',
+    'TORRE-ANGLO-01',
+    1,
+    1,
+    7,
+    4
+),
+
+(
+    'Torre Anglo 02',
+    'TORRE-ANGLO-02',
+    1,
+    1,
+    8,
+    4
+),
+
+-- SAMARCO (2)
+(
+    'Torre Samarco 01',
+    'TORRE-SAMARCO-01',
+    1,
+    1,
+    9,
+    5
+),
+
+(
+    'Torre Samarco 02',
+    'TORRE-SAMARCO-02',
+    1,
+    1,
+    10,
+    5
 );
+
+-- SERRA VERDE (id_empresa = 6) fica sem torre de propósito.
 
 
 -- ============================================================
 -- PC INDUSTRIAL
 --
 -- 1 PC INDUSTRIAL PARA CADA TORRE
--- TOTAL = 3 PCS INDUSTRIAIS
+-- TOTAL = 10 PCS INDUSTRIAIS
 -- ============================================================
 
 INSERT INTO PC_Industrial (
@@ -397,6 +486,7 @@ INSERT INTO PC_Industrial (
 )
 VALUES
 
+-- VALE
 (
     'PC-INDUSTRIAL-000000000000000000000001',
     'PC-VALE-01',
@@ -415,10 +505,69 @@ VALUES
 
 (
     'PC-INDUSTRIAL-000000000000000000000003',
-    'PC-CSN-01',
+    'PC-VALE-03',
     'Ativo',
     3,
     '550e8400-e29b-41d4-a716-000000000003'
+),
+
+-- CSN
+(
+    'PC-INDUSTRIAL-000000000000000000000004',
+    'PC-CSN-01',
+    'Ativo',
+    4,
+    '550e8400-e29b-41d4-a716-000000000004'
+),
+
+(
+    'PC-INDUSTRIAL-000000000000000000000005',
+    'PC-CSN-02',
+    'Ativo',
+    5,
+    '550e8400-e29b-41d4-a716-000000000005'
+),
+
+(
+    'PC-INDUSTRIAL-000000000000000000000006',
+    'PC-CSN-03',
+    'Ativo',
+    6,
+    '550e8400-e29b-41d4-a716-000000000006'
+),
+
+-- ANGLO AMERICAN
+(
+    'PC-INDUSTRIAL-000000000000000000000007',
+    'PC-ANGLO-01',
+    'Ativo',
+    7,
+    '550e8400-e29b-41d4-a716-000000000007'
+),
+
+(
+    'PC-INDUSTRIAL-000000000000000000000008',
+    'PC-ANGLO-02',
+    'Ativo',
+    8,
+    '550e8400-e29b-41d4-a716-000000000008'
+),
+
+-- SAMARCO
+(
+    'PC-INDUSTRIAL-000000000000000000000009',
+    'PC-SAMARCO-01',
+    'Ativo',
+    9,
+    '550e8400-e29b-41d4-a716-000000000009'
+),
+
+(
+    'PC-INDUSTRIAL-000000000000000000000010',
+    'PC-SAMARCO-02',
+    'Ativo',
+    10,
+    '550e8400-e29b-41d4-a716-000000000010'
 );
 
 
@@ -437,34 +586,34 @@ VALUES
 
 -- ============================================================
 -- LIMITES DE ALERTA
+--
+-- 10 PCs x 3 componentes = 30 linhas.
+-- limite_alerta_diario = 10 para todos (origem da linha tracejada).
 -- ============================================================
 
 INSERT INTO limite_alerta (
     fk_pc_industrial,
     fk_componente,
     atencao,
-    critico
+    critico,
+    limite_alerta_diario
 )
-VALUES
-
--- PC 01
-(1, 1, 80.00, 90.00),
-(1, 2, 80.00, 90.00),
-(1, 3, 80.00, 90.00),
-
--- PC 02
-(2, 1, 80.00, 90.00),
-(2, 2, 80.00, 90.00),
-(2, 3, 80.00, 90.00),
-
--- PC 03
-(3, 1, 80.00, 90.00),
-(3, 2, 80.00, 90.00),
-(3, 3, 80.00, 90.00);
+SELECT
+    pc.id_pc_industrial,
+    c.id_componente,
+    80.00,
+    90.00,
+    10
+FROM PC_Industrial pc
+CROSS JOIN componente c;
 
 
 -- ============================================================
 -- USUÁRIOS
+--
+-- Todos pertencem ao fabricante (id_empresa = 1).
+-- O cargo 'Suporte' é aceito pelo CHECK da tabela e existe neste seed
+-- (Emerson Leme), mas a tela personalizada dele não existe nesta branch.
 -- ============================================================
 
 INSERT INTO usuario (
@@ -485,8 +634,8 @@ VALUES
 -- ============================================================
 
 (
-    'Carlos Henrique Almeida',
-    'carlos.almeida@monitore.com.br',
+    'Igor Rodrigues',
+    'igor.rodrigues@monitore.com.br',
     '00000000001',
     '123456',
     '1990-05-15',
@@ -501,8 +650,8 @@ VALUES
 -- ============================================================
 
 (
-    'Mariana Souza Santos',
-    'mariana.santos@monitore.com.br',
+    'Raian Santos',
+    'raian.santos@monitore.com.br',
     '00000000002',
     '123456',
     '1995-03-22',
@@ -570,18 +719,41 @@ VALUES
     '2026-09-26 09:00:00',
     1,
     'Operador'
+),
+
+-- ============================================================
+-- SUPORTE
+-- ============================================================
+
+
+
+(
+    'Emerson Leme',
+    'emerson.leme@monitore.com.br',
+    '00000000008',
+    '123456',
+    '1988-06-12',
+    '(11) 99999-1008',
+    '2026-09-26 09:05:00',
+    1,
+    'Suporte'
 );
 
 
 -- ============================================================
 -- PERMISSIONAMENTO
+--
+-- Usuários do fabricante enxergam todas as torres cadastradas.
+-- 8 usuários x 10 torres = 80 permissões.
 -- ============================================================
 
 INSERT INTO permissionamento (
     usuario_id_usuario,
     torre_id_torre
 )
-VALUES
-(1, 1),
-(1, 2),
-(1, 3);
+SELECT
+    u.id_usuario,
+    t.id_torre
+FROM usuario u
+CROSS JOIN torre t
+WHERE u.fk_empresa = 1;
