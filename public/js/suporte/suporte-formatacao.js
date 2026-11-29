@@ -89,9 +89,9 @@ function formatarPrazoSla(chamado) {
   return "Vencido há " + horas + "h " + String(minutos).padStart(2, "0") + "min";
 }
 
-// Regra da tabela: risco é prazo entre 0 e 4 horas. O KPI usa o campo de 24 horas vindo do JSON.
+// Mesma janela de 24 horas usada pelo indicador do dashboard.
 function estaEmRisco(chamado) {
-  return !chamado.sla_vencido && chamado.prazo_sla_em > 0 && chamado.prazo_sla_em <= 4 * 60 * 60;
+  return !chamado.sla_vencido && chamado.prazo_sla_em > 0 && chamado.prazo_sla_em <= 24 * 60 * 60;
 }
 
 export {

@@ -1170,6 +1170,13 @@ body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
   gap: var(--dash-gap-secao);
 }
 
+.cabecalho_dash {
+  background: var(--dash-gradiente-cabecalho);
+  border: 1px solid var(--dash-borda-cabecalho);
+  border-inline-start: 4px solid var(--dash-destaque);
+  border-radius: var(--dash-raio-card);
+  padding: var(--dash-padding-card);
+}
 .cabecalho_esq h1 { font-size: var(--dash-fonte-titulo); }
 .subtitulo_beeling p, .estado_feedback_desc { font-size: var(--dash-fonte-corpo); }
 .cabecalho_secao h2, .estado_feedback_titulo { font-size: var(--dash-fonte-secao); }

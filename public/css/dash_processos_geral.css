@@ -826,6 +826,14 @@ body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
 }
 
 main { color: var(--dash-texto); }
+.cabecalho {
+    background: var(--dash-gradiente-cabecalho);
+    border: 1px solid var(--dash-borda-cabecalho);
+    border-inline-start: 4px solid var(--dash-destaque);
+    border-radius: var(--dash-raio-card);
+    padding: var(--dash-padding-card);
+}
+.cabecalho .filtros { max-width: 100%; }
 .cabecalho h1 { font-size: var(--dash-fonte-titulo); }
 .cabecalho p { font-size: var(--dash-fonte-corpo); }
 .card-kpis { gap: var(--dash-gap-kpi); padding: 0; }
