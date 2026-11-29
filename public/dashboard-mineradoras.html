@@ -271,13 +271,16 @@
       </div>
 
       <template id="template_card_mineradora">
-        <a href="#" class="card_mineradora" data-estado="normal" data-id-mineradora="0">
+        <article class="card_mineradora" data-estado="normal" data-id-mineradora="0">
           <div class="mineradora_topo">
             <h4 class="mineradora_nome">—</h4>
             <span class="tag_status normal mineradora_estado">Normal</span>
           </div>
 
-          <p class="mineradora_detalhe" hidden></p>
+          <div class="mineradora_detalhe" hidden>
+            <span class="mineradora_detalhe_texto"></span>
+            <a class="mineradora_torre_link" href="./dashboard_torre.html" hidden>Ver dashboard da torre →</a>
+          </div>
 
           <div class="mineradora_torres">
             <span class="rotulo_discreto"><span class="mineradora_total_torres">0</span> torres</span>
@@ -313,9 +316,9 @@
 
           <div class="mineradora_rodape">
             <p class="mineradora_acao ">—</p>
-            <span class="mineradora_link">Ver torres →</span>
+            <a class="mineradora_link" href="#">Ver torres →</a>
           </div>
-        </a>
+        </article>
       </template>
     </section>
 

@@ -208,7 +208,7 @@ function renderizarMineradoras(mineradoras) {
     const id = String(mineradora.ID_MINERADORA ?? 0);
     card.dataset.estado = slug;
     card.dataset.idMineradora = id;
-    card.setAttribute("href", `./selecao_torre.html?data-id-torre=${id}`);
+    fragmento.querySelector(".mineradora_link").setAttribute("href", `./selecao_torre.html?data-id-torre=${id}`);
 
     definirTextoFilho(fragmento, ".mineradora_nome", mineradora.MINERADORA);
     const status = fragmento.querySelector(".mineradora_estado");
@@ -220,8 +220,16 @@ function renderizarMineradoras(mineradoras) {
     const detalhe = fragmento.querySelector(".mineradora_detalhe");
     if (detalhe) {
       const texto = textoDetalhe(mineradora, slug);
-      detalhe.textContent = texto;
-      detalhe.hidden = !texto;       
+      definirTextoFilho(detalhe, ".mineradora_detalhe_texto", texto);
+      detalhe.hidden = !texto;
+      const linkTorre = detalhe.querySelector(".mineradora_torre_link");
+      const idTorre = Number(mineradora.ID_TORRE_DESTAQUE);
+      if (linkTorre && Number.isInteger(idTorre) && idTorre > 0 && texto) {
+        linkTorre.hidden = false;
+        linkTorre.addEventListener("click", function () {
+          sessionStorage.setItem("ID_TORRE_SELECIONADA", String(idTorre));
+        });
+      }
     }
 
     const total = Number(mineradora.TOTAL_TORRES || 0);

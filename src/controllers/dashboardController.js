@@ -241,6 +241,7 @@ function adicionarDetalhes(mineradoras, statusTorres) {
 
     return Object.assign({}, mineradora, {
       DETALHE: detalhes.length ? detalhes.join(" · ") : "",
+      ID_TORRE_DESTAQUE: comOcorrencia.length ? comOcorrencia[0].ID_TORRE || null : null,
     });
   });
 }

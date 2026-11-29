@@ -78,6 +78,7 @@
 }
 
 .card_mineradora {
+  position: relative;
   background-color: #161616;
   border: 1px solid var(--dash-borda);
   border-left: 4px solid var(--cinza);
@@ -370,3 +371,35 @@ body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
 .mineradora_detalhe, .mineradora_acao, .mineradora_acao.acao_destaque, .mineradora_link, .rotulo_discreto, .selo_atualizacao { font-size: var(--dash-fonte-corpo); }
 .variacao_alertas, .legenda_estado, .dica_filtro, .legenda_estado_nomes { font-size: var(--dash-fonte-detalhe); }
 .filtros_dashboard select, .filtro_grafico select { background: var(--dash-controle); border-radius: var(--dash-raio-controle); font-size: var(--dash-fonte-corpo); }
+
+/* O link de seleção cobre o card; o atalho da torre fica acima dele. */
+.card_mineradora .mineradora_link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+}
+
+.card_mineradora .mineradora_link:focus-visible::after {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.mineradora_torre_link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.mineradora_torre_link[hidden] {
+  display: none;
+}
+
+.mineradora_torre_link:hover,
+.mineradora_torre_link:focus-visible {
+  color: var(--amarelo);
+}
