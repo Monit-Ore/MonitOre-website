@@ -1,0 +1,11 @@
+node_modules
+.git
+.env
+.env.*
+.aws
+**/.aws
+logs
+*.log
+coverage
+test
+tests

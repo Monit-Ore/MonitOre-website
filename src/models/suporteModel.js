@@ -4,7 +4,9 @@ const {
   paginateListObjectsV2,
 } = require("@aws-sdk/client-s3");
 
-const PREFIXO_PADRAO = "ouro/";
+// Deve coincidir com o prefixo do DashboardS3Uploader no coletor JIRA-CAPTURA.
+// GOLD_S3_PREFIXO é compartilhado pelas outras dashboards e pode conter hardware/processos.
+const PREFIXO_PADRAO = "ouro/dashboard_suporte/";
 const LIMITE_HISTORICO = 20;
 
 class ErroConfiguracao extends Error {
@@ -38,8 +40,12 @@ class ErroLeituraS3 extends Error {
 }
 
 function obterPrefixo() {
-  const prefixo = process.env.GOLD_S3_PREFIXO || PREFIXO_PADRAO;
-  return prefixo.endsWith("/") ? prefixo : prefixo + "/";
+  const prefixo = (process.env.SUPORTE_S3_PREFIXO || PREFIXO_PADRAO)
+    .trim().replace(/^\/+|\/+$/g, "");
+  if (!prefixo) {
+    throw new ErroConfiguracao("SUPORTE_S3_PREFIXO deve apontar para a pasta de capturas do suporte.");
+  }
+  return prefixo + "/";
 }
 
 // Etapa 1: conferir se o servidor tem as variáveis mínimas para acessar o S3.

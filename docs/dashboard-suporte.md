@@ -7,7 +7,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 ## Para a área de negócio
 
 - O dado **não** está mais em um arquivo fixo dentro de `public/`. Ele nasce no ETL, é salvo no S3 na camada Gold e é lido pelo servidor na hora em que a página abre.
-- Cada arquivo JSON no prefixo `ouro/` é uma "captura". A mais recente é a que aparece na tela.
+- Cada arquivo JSON no prefixo exclusivo `ouro/dashboard_suporte/` é uma "captura". A mais recente desse prefixo é a que aparece na tela; arquivos de hardware e de outras dashboards não participam da seleção.
 - A API compara a captura atual com a anterior para mostrar a variação de chamados abertos. Se não houver uma captura comparável, o painel mostra "Sem histórico".
 - O navegador nunca recebe credenciais AWS. Ele só conhece o endereço `/suporte/buscar`.
 
@@ -21,7 +21,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 | `src/routes/suporte.js` | Define `GET /suporte/buscar` e chama o controller |
 | `src/controllers/suporteController.js` | Recebe a requisição, chama o model e traduz erros em status HTTP |
 | `src/models/suporteModel.js` | Fala com o S3: configura cliente, lista, lê, valida e compara capturas |
-| `.env.example` | Modelo das variáveis `AWS_REGION`, `GOLD_S3_BUCKET`, `GOLD_S3_PREFIXO` e `AWS_PROFILE` |
+| `config/gold.env.example` | Modelo das variáveis `AWS_REGION`, `GOLD_S3_BUCKET` e `SUPORTE_S3_PREFIXO` |
 
 ### Navegador
 
@@ -67,7 +67,7 @@ O navegador pede uma captura JSON ao Node, o Node lê a captura mais recente do 
 
 | Objetivo | Arquivo / função |
 |---|---|
-| Trocar bucket, região ou prefixo | `.env.dev` (local, não versionado) e `.env.example` (modelo) |
+| Trocar bucket, região ou prefixo do suporte | `.env.dev` (local, não versionado) e `config/gold.env.example` (modelo); prefixo exclusivo em `SUPORTE_S3_PREFIXO` |
 | Trocar a meta padrão antes da resposta chegar | `metaSla` em `suporte-estado.js` |
 | Trocar a regra de risco da tabela | `estaEmRisco()` em `suporte-formatacao.js` |
 | Mudar o texto "na amostra" / "na captura" | `atualizarContagemFiltros()` em `suporte-tabela.js` e `atualizarDescricaoChamados()` em `suporte-indicadores.js` |
@@ -102,6 +102,62 @@ npm start
 ```
 
 Com `.env.dev` preenchido, conferir `curl http://localhost:<APP_PORT>/suporte/buscar`. No navegador: KPIs, três gráficos, filtros de chamados, quebras de SLA, botões de atenção e dois recarregamentos seguidos sem duplicar gráficos ou eventos.
+
+## Leitura correta da Gold e publicação com Docker
+
+O suporte usa `GOLD_S3_BUCKET` e `AWS_REGION`, mas tem seu próprio prefixo:
+
+```dotenv
+GOLD_S3_PREFIXO=ouro/
+SUPORTE_S3_PREFIXO=ouro/dashboard_suporte/
+```
+
+`GOLD_S3_PREFIXO` continua atendendo às outras dashboards e não define mais a busca
+do suporte. Sem `SUPORTE_S3_PREFIXO`, o suporte usa `ouro/dashboard_suporte/`.
+Não existe fallback para listar a Gold inteira se não houver capturas de suporte.
+
+No projeto Java **JIRA-CAPTURA**, a variável correspondente é
+`S3_PREFIX=ouro/dashboard_suporte` (sem barra final também funciona). Esse já é
+o padrão do `DashboardS3Uploader`. O produtor e o site devem apontar para o mesmo
+bucket e prefixo. Exemplo de objeto esperado:
+
+```text
+ouro/dashboard_suporte/2026/11/dashboard-20261130T140000Z-<uuid>.json
+```
+
+Não é necessário criar outro bucket nem mover arquivos que já estejam nesse
+prefixo. Se a captura Java usa outro caminho na instância, configure o mesmo
+caminho em `SUPORTE_S3_PREFIXO`; não use `ouro/`, pois contém outras fontes.
+O custo continua sendo o de listagens e leituras S3 existentes, com a listagem
+limitada aos objetos do suporte.
+
+O `Dockerfile.txt` usa Node 22, compatível com o requisito Node >=20 do projeto.
+O `.dockerignore` impede que `.env*`, perfis AWS e `node_modules` locais entrem na
+imagem. Injete a configuração ao criar o container, usando um arquivo de ambiente
+da instância; não copie credenciais para a imagem. Na EC2, prefira a IAM Role da
+instância em vez de `AWS_PROFILE` apontando para um perfil que só existe no seu PC.
+
+Exemplo de build e execução (adapte o arquivo e a porta ao ambiente do grupo):
+
+```bash
+docker build -f Dockerfile.txt -t monitore-web .
+docker run -d --name monitore-web --env-file .env.dev -e APP_PORT=3000 -e SUPORTE_S3_PREFIXO=ouro/dashboard_suporte/ -p 3333:3000 monitore-web
+docker logs --tail 100 monitore-web
+```
+
+O arquivo de ambiente precisa conter a região e o bucket reais e a configuração
+do banco acessível pelo container. Alterações no código exigem rebuild da imagem
+e recriação do container; apenas atualizar o navegador não atualiza o backend.
+
+Para diagnosticar na próxima publicação, abra `/suporte/buscar` no navegador
+autenticado como Suporte. Em sucesso, `fonte.chave` e `fonte.prefixo` identificam
+o objeto escolhido. Erro 404 significa ausência de capturas nesse prefixo; erro
+502 exige conferir os logs do container (JSON incompatível ou falha no S3);
+500 de configuração indica variáveis ausentes; 401/403 indicam sessão/permissão.
+O console do servidor registra a chave do objeto quando a captura é inválida.
+
+`npm test` simula uma Gold com hardware mais recente e garante que só as capturas
+do suporte entram na escolha atual e no histórico, sem consultar AWS.
 
 ## Disponibilidade do Jira Cloud
 

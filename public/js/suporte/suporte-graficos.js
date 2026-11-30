@@ -15,26 +15,33 @@ function criarGraficos(dados) {
   if (typeof Chart === "undefined") return;
 
   const css = getComputedStyle(document.documentElement);
-  const ler = (nome, padrao) => css.getPropertyValue("--dash-" + nome).trim() || padrao;
+  // Mantém o canvas legível mesmo se a folha de tokens falhar ao carregar.
+  const padroes = {
+    destaque: "#ffd000", atencao: "#ffd000", critico: "#ff5555",
+    informacao: "#4199ed", texto: "#f5f5f5", "texto-secundario": "#999999",
+    borda: "#333333", "borda-controle": "#393939", card: "#202020",
+    "atencao-rgb": "255, 208, 0", fonte: '"Barlow", "Segoe UI", sans-serif',
+    "fonte-grafico": "11px"
+  };
+  const ler = (nome) => css.getPropertyValue("--dash-" + nome).trim() || padroes[nome];
   const tema = {
-    destaque: ler("destaque", "#ffdc57"),
-    atencao: ler("atencao", "#ffd000"),
-    critico: ler("critico", "#ff737b"),
-    informacao: ler("informacao", "#4199ed"),
-    texto: ler("texto", "#f6f7fa"),
-    textoSecundario: ler("texto-secundario", "#b4bac7"),
-    grade: ler("borda", "#363b48"),
-    preenchimentoSla: "rgba(" + ler("atencao-rgb", "255, 208, 0") + ", 0.12)"
+    destaque: ler("destaque"),
+    atencao: ler("atencao"),
+    critico: ler("critico"),
+    informacao: ler("informacao"),
+    texto: ler("texto"),
+    grade: ler("borda"),
+    preenchimentoSla: "rgba(" + ler("atencao-rgb") + ", 0.12)"
   };
 
-  Chart.defaults.color = tema.textoSecundario;
-  Chart.defaults.font.family = ler("fonte", "Arial, sans-serif");
-  Chart.defaults.font.size = parseFloat(ler("fonte-grafico", "12px"));
+  Chart.defaults.color = ler("texto-secundario");
+  Chart.defaults.font.family = ler("fonte");
+  Chart.defaults.font.size = parseFloat(ler("fonte-grafico")) || 11;
   Object.assign(Chart.defaults.plugins.tooltip, {
-    backgroundColor: ler("card", "#1c1e25"),
+    backgroundColor: ler("card"),
     titleColor: tema.texto,
     bodyColor: tema.texto,
-    borderColor: ler("borda-controle", "#4c5362"),
+    borderColor: ler("borda-controle"),
     borderWidth: 1
   });
   criarGraficoTendencia(dados.serie_temporal, tema);
@@ -59,45 +66,16 @@ function criarGraficoTendencia(serie, tema) {
     data: {
       labels: datas,
       datasets: [
-        {
-          label: "Entradas",
-          data: entradas,
-          borderColor: tema.destaque,
-          backgroundColor: tema.destaque,
-          borderWidth: 2.5,
-          pointBackgroundColor: tema.destaque,
-          pointBorderColor: tema.destaque,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          tension: 0.2
-        },
-        {
-          label: "Resoluções",
-          data: resolvidos,
-          borderColor: tema.informacao,
-          backgroundColor: tema.informacao,
-          borderWidth: 2.5,
-          pointBackgroundColor: tema.informacao,
-          pointBorderColor: tema.informacao,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          tension: 0.2
-        }
+        { label: "Entradas", data: entradas, borderColor: tema.destaque, backgroundColor: tema.destaque, tension: 0, pointRadius: 2 },
+        { label: "Resoluções", data: resolvidos, borderColor: tema.informacao, backgroundColor: tema.informacao, tension: 0, pointRadius: 2 }
       ]
     },
     options: {
       maintainAspectRatio: false,
       plugins: { legend: { position: "bottom", labels: { boxWidth: 12, usePointStyle: true, pointStyle: "line" } } },
       scales: {
-        x: {
-          grid: { color: tema.grade },
-          ticks: { color: tema.textoSecundario }
-        },
-        y: {
-          beginAtZero: true,
-          grid: { color: tema.grade },
-          ticks: { color: tema.textoSecundario }
-        }
+        x: { grid: { color: tema.grade } },
+        y: { beginAtZero: true, grid: { color: tema.grade } }
       }
     }
   });
@@ -172,27 +150,9 @@ function criarGraficoCapacidade(equipe, tema) {
     data: {
       labels: equipe.map((item) => item.responsavel),
       datasets: [
-        {
-          label: "Crítica",
-          data: equipe.map((item) => item.chamados_prioridade_critica),
-          backgroundColor: tema.critico,
-          borderColor: tema.critico,
-          borderRadius: 3
-        },
-        {
-          label: "Alta",
-          data: equipe.map((item) => item.chamados_prioridade_alta),
-          backgroundColor: tema.atencao,
-          borderColor: tema.atencao,
-          borderRadius: 3
-        },
-        {
-          label: "Demais prioridades",
-          data: equipe.map((item) => item.chamados_demais_prioridades),
-          backgroundColor: "#87909b",
-          borderColor: "#87909b",
-          borderRadius: 3
-        }
+        { label: "Crítica", data: equipe.map((item) => item.chamados_prioridade_critica), backgroundColor: tema.critico, borderRadius: 3 },
+        { label: "Alta", data: equipe.map((item) => item.chamados_prioridade_alta), backgroundColor: tema.atencao, borderRadius: 3 },
+        { label: "Demais prioridades", data: equipe.map((item) => item.chamados_demais_prioridades), backgroundColor: "#555d66", borderRadius: 3 }
       ]
     },
     options: {
@@ -200,12 +160,7 @@ function criarGraficoCapacidade(equipe, tema) {
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: {
-          stacked: true,
-          beginAtZero: true,
-          grid: { color: tema.grade },
-          ticks: { color: tema.textoSecundario }
-        },
+        x: { stacked: true, beginAtZero: true, grid: { color: tema.grade } },
         y: {
           stacked: true,
           grid: { display: false },
