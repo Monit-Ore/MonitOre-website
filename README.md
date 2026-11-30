@@ -63,4 +63,6 @@ CSS3: Estilização responsiva em formato de painel industrial de alto contraste
 
 JavaScript: Consumo da API Node.js para atualização dinâmica de status e métricas sem necessidade de recarregar a página.
 
+## Documentação das dashboards
 
+- [Dashboard Preditiva de Processos (Isaac)](./docs/README-dashboard-processos.md): fluxo de dados, previsão, funcionalidades, API e configuração.

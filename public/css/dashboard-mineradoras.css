@@ -1,0 +1,405 @@
+@import url("./dashboard-tokens.css");
+.header_dashboard {
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filtros_dashboard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.selo_atualizacao {
+  background-color: #1a1a1a;
+  border: 1px solid var(--dash-borda);
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.selo_atualizacao.desatualizado {
+  color: var(--amarelo);
+  border-color: var(--amarelo);
+}
+
+.filtros_dashboard select,
+.filtro_grafico select {
+  background-color: #1a1a1a;
+  color: var(--dash-texto);
+  border: 1px solid var(--dash-borda-controle);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.filtros_dashboard select:hover,
+.filtros_dashboard select:focus,
+.filtro_grafico select:hover,
+.filtro_grafico select:focus {
+  border-color: var(--amarelo);
+  outline: none;
+}
+
+.kpi_valor_com_variacao {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.variacao_alertas {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.variacao_alertas.alta {
+  color: var(--vermelho);
+}
+
+.variacao_alertas.baixa {
+  color: var(--verde);
+}
+
+.painel_saude {
+  flex: none;
+}
+
+.grid_mineradoras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 15px;
+}
+
+.card_mineradora {
+  position: relative;
+  background-color: #161616;
+  border: 1px solid var(--dash-borda);
+  border-left: 4px solid var(--cinza);
+  border-radius: 5px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--dash-texto);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.card_mineradora[hidden] {
+  display: none;
+}
+
+.card_mineradora:hover {
+  background-color: var(--dash-fundo);
+  border-top-color: var(--amarelo);
+  border-right-color: var(--amarelo);
+  border-bottom-color: var(--amarelo);
+}
+
+.card_mineradora:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.card_mineradora[data-estado="critico"] {
+  border-left-color: var(--vermelho);
+}
+
+.card_mineradora[data-estado="atencao"] {
+  border-left-color: var(--amarelo);
+}
+
+.card_mineradora[data-estado="normal"] {
+  border-left-color: var(--verde);
+}
+
+.card_mineradora[data-estado="desconhecido"] {
+  border-left-color: var(--branco);
+}
+
+.tag_status.desconhecido {
+  color: var(--branco);
+  border-color: var(--branco);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mineradora_topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mineradora_nome {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dash-texto);
+}
+
+.rotulo_discreto {
+  font-size: 12px;
+  color: var(--cinza-sub);
+}
+
+.mineradora_detalhe {
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dash-texto);
+}
+
+.mineradora_detalhe[hidden] {
+  display: none;
+}
+
+.card_mineradora[data-estado="critico"] .mineradora_detalhe {
+  background-color: rgba(var(--dash-critico-rgb), 0.12);
+  border: 1px solid rgba(var(--dash-critico-rgb), 0.4);
+}
+
+.card_mineradora[data-estado="atencao"] .mineradora_detalhe {
+  background-color: rgba(var(--dash-atencao-rgb), 0.1);
+  border: 1px solid rgba(var(--dash-atencao-rgb), 0.35);
+}
+
+.card_mineradora[data-estado="desconhecido"] .mineradora_detalhe {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.mineradora_torres {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barra_torres {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--dash-borda);
+}
+
+.barra_torres .segmento_desconhecido { background-color: var(--branco); }
+.barra_torres .segmento_normal { background-color: var(--verde); }
+.barra_torres .segmento_atencao { background-color: var(--amarelo); }
+.barra_torres .segmento_critico { background-color: var(--vermelho); }
+
+.legenda_torres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--cinza-sub);
+}
+
+.legenda_torre_item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ponto.branco { background-color: var(--branco); }
+
+.mineradora_metricas {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.metrica_bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metrica_direita {
+  text-align: right;
+}
+
+.metrica_linha {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.metrica_bloco strong {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--dash-texto);
+}
+
+.metrica_direita strong {
+  font-size: 1.3rem;
+}
+
+.mineradora_rodape {
+  border-top: 1px solid var(--dash-borda);
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mineradora_acao {
+  font-size: 13px;
+  color: var(--cinza-sub);
+}
+
+.mineradora_acao.acao_destaque {
+  color: var(--dash-texto);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.mineradora_link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amarelo);
+  white-space: nowrap;
+}
+
+.card_painel.card_linha {
+  flex: 2;
+  min-width: 0;
+}
+
+.card_painel.card_donut {
+  flex: 1;
+  min-width: 0;
+}
+
+.filtro_grafico {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dica_filtro {
+  font-size: 12px;
+  color: var(--cinza-sub);
+}
+
+.legenda_estado {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--dash-texto);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.legenda_estado_linha {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.legenda_estado_nomes {
+  margin-left: 18px;
+  font-size: 0.72rem;
+  color: var(--cinza-sub);
+}
+
+.legenda_estado:hover .legenda_nome {
+  text-decoration: underline;
+}
+
+.legenda_estado.ativo .legenda_nome {
+  color: var(--amarelo);
+  font-weight: 700;
+}
+
+.dica_filtro_cards {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--cinza-sub);
+}
+
+@media screen and (max-width: 900px) {
+  .header_dashboard { order: -2; }
+  .painel_saude { order: -1; }
+
+  .filtros_dashboard {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .filtros_dashboard select {
+    flex: 1;
+  }
+
+  .grid_mineradoras {
+    grid-template-columns: 1fr;
+  }
+
+  .dash_linha {
+    flex-direction: column;
+  }
+}
+
+/* Acabamento da Suporte. Os grids, alturas e controles da sidebar são locais. */
+body { font-family: var(--dash-fonte); background-color: var(--dash-fundo); }
+
+/* Supera somente os paddings !important herdados do cadastro e da sidebar. */
+.container_responsivo > main,
+.container_responsivo > main.conteudo_com_controle_sidebar {
+  padding: var(--dash-padding-conteudo) !important;
+  gap: var(--dash-gap-secao);
+}
+
+.card_mineradora { background: var(--dash-gradiente-card); border-radius: var(--dash-raio-card); padding: var(--dash-padding-card); }
+.card_mineradora:hover { background: var(--dash-hover); }
+.grid_mineradoras { gap: var(--dash-gap-painel); }
+.mineradora_nome { font-size: var(--dash-fonte-painel); }
+.mineradora_detalhe, .mineradora_acao, .mineradora_acao.acao_destaque, .mineradora_link, .rotulo_discreto, .selo_atualizacao { font-size: var(--dash-fonte-corpo); }
+.variacao_alertas, .legenda_estado, .dica_filtro, .legenda_estado_nomes { font-size: var(--dash-fonte-detalhe); }
+.filtros_dashboard select, .filtro_grafico select { background: var(--dash-controle); border-radius: var(--dash-raio-controle); font-size: var(--dash-fonte-corpo); }
+
+/* O link de seleção cobre o card; o atalho da torre fica acima dele. */
+.card_mineradora .mineradora_link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+}
+
+.card_mineradora .mineradora_link:focus-visible::after {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.mineradora_torre_link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.mineradora_torre_link[hidden] {
+  display: none;
+}
+
+.mineradora_torre_link:hover,
+.mineradora_torre_link:focus-visible {
+  color: var(--amarelo);
+}

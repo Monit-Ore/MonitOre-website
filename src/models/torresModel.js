@@ -63,7 +63,7 @@ async function criarTorre(
   endereco,
   componentes,
 ) {
-var instrucaoEndereco = `INSERT INTO endereco
+  var instrucaoEndereco = `INSERT INTO endereco
     (cep, logradouro, numero, complemento, bairro, cidade, estado)
   VALUES (
     ${mysql.escape(endereco.cep)},
@@ -109,11 +109,13 @@ var instrucaoEndereco = `INSERT INTO endereco
         (componente) =>
           `(${mysql.escape(idpc_industrial)}, ${mysql.escape(
             componente.fk_componente,
-          )}, ${mysql.escape(componente.alerta_critico)}, ${mysql.escape(componente.alerta_atencao)})`,
+          )}, ${mysql.escape(componente.alerta_critico)}, ${mysql.escape(
+            componente.alerta_atencao,
+          )}, ${mysql.escape(componente.limite_alerta_diario)})`,
       )
       .join(", ");
     var instrucaoComponentes = `INSERT INTO limite_alerta
-        (fk_pc_industrial, fk_componente, critico, atencao)
+        (fk_pc_industrial, fk_componente, critico, atencao, limite_alerta_diario)
        VALUES ${valores}`;
 
     await database.executar(instrucaoComponentes);
@@ -155,9 +157,12 @@ async function buscarTorrePorId(id, fkEmpresa) {
   // Busca os componentes vinculados a este PC Industrial
   var instrucaoComponentes = `SELECT 
     la.fk_componente, 
+    c.nome AS nome_componente,
     la.critico,
-    la.atencao
+    la.atencao,
+    la.limite_alerta_diario
     FROM limite_alerta la
+    INNER JOIN componente c ON c.id_componente = la.fk_componente
     INNER JOIN PC_Industrial pc ON pc.id_pc_industrial = la.fk_pc_industrial
     WHERE pc.fk_torre = ${mysql.escape(id)};`;
 
@@ -168,7 +173,7 @@ async function buscarTorrePorId(id, fkEmpresa) {
     nome: torre.nome,
     codigo: torre.codigo,
     fk_mineradora: torre.fk_mineradora,
-    razao_social:torre.razao_social,
+    razao_social: torre.razao_social,
     endereco: {
       cep: torre.cep,
       logradouro: torre.logradouro,
@@ -248,15 +253,16 @@ async function atualizarTorre(
     var valores = componentes
       .map(
         (componente) =>
-          `(${mysql.escape(idPcIndustrial)}, ${mysql.escape(componente.fk_componente)}, ${mysql.escape(componente.alerta_critico)}, ${mysql.escape(componente.alerta_atencao)})`
+          `(${mysql.escape(idPcIndustrial)}, ${mysql.escape(componente.fk_componente)}, ${mysql.escape(componente.alerta_critico)}, ${mysql.escape(componente.alerta_atencao)}, ${mysql.escape(componente.limite_alerta_diario)})`
       )
       .join(", ");
-    
+
     var instrucaoComponentes = `    INSERT INTO limite_alerta (
       fk_pc_industrial,
       fk_componente,
       critico,
-      atencao
+      atencao,
+      limite_alerta_diario
     ) VALUES ${valores}`;
     await database.executar(instrucaoComponentes);
   }
@@ -274,29 +280,88 @@ async function listarTorresPorUsuario(idUsuario, fkEmpresa) {
       pc.status_operacional,
       m.razao_social AS mineradora_nome,
       m.id_empresa AS id_mineradora
-    FROM permissionamento p
-    INNER JOIN torre t
-      ON t.id_torre = p.torre_id_torre
+    FROM torre t
     INNER JOIN empresa m
       ON m.id_empresa = t.fk_mineradora
     INNER JOIN PC_Industrial pc
       ON pc.fk_torre = t.id_torre
-    WHERE p.usuario_id_usuario = ${Number(idUsuario)}
-      AND t.fk_fabricante = ${fkEmpresa}
+    WHERE t.fk_fabricante = ${Number(fkEmpresa)}
     ORDER BY m.razao_social ASC, t.codigo ASC;
   `;
 
   return database.executar(instrucaoSql, [idUsuario, fkEmpresa]);
 }
 
+async function listarTorresDisponiveis(idUsuario, mineradora) {
+  const filtroMineradora = mineradora && mineradora !== "-"
+    ? ` AND m.razao_social = ${mysql.escape(mineradora)}`
+    : "";
 
+  var instrucaoSql = `
+    SELECT
+      t.id_torre,
+      t.nome,
+      t.codigo,
+      pc.status_operacional,
+      m.razao_social AS mineradora_nome
+    FROM permissionamento p
+    INNER JOIN torre t
+      ON t.id_torre = p.torre_id_torre
+    INNER JOIN empresa m
+      ON m.id_empresa = t.fk_mineradora
+    LEFT JOIN PC_Industrial pc
+      ON pc.fk_torre = t.id_torre
+    WHERE p.usuario_id_usuario = ${Number(idUsuario)}
+      ${filtroMineradora}
+    ORDER BY m.razao_social ASC, t.codigo ASC;
+  `;
+
+  return database.executar(instrucaoSql);
+}
+
+async function qtdTorresAtivas(idUsuario, mineradora) {
+  const filtroMineradora = mineradora && mineradora !== "-"
+    ? ` AND e.razao_social = ${mysql.escape(mineradora)}`
+    : "";
+
+  var instrucaoSql = `
+    SELECT 
+      COUNT(DISTINCT CASE WHEN pc.status_operacional = "Ativo" THEN t.id_torre END) AS torres_online,
+      COUNT(DISTINCT t.id_torre) AS qtdTotalTorres
+    FROM torre t
+    JOIN empresa e ON t.fk_mineradora = e.id_empresa
+    JOIN permissionamento p ON p.torre_id_torre = t.id_torre
+    JOIN pc_industrial pc ON pc.fk_torre = t.id_torre
+    WHERE p.usuario_id_usuario = ${idUsuario}
+      ${filtroMineradora};
+  `
+
+  return database.executar(instrucaoSql)
+}
+
+
+
+async function buscarHostnamePorTorre(id, fkEmpresa) {
+  var instrucaoSql = `SELECT pc.hostname
+    FROM torre t
+    INNER JOIN PC_Industrial pc ON pc.fk_torre = t.id_torre
+    WHERE t.id_torre = ${mysql.escape(id)}
+      AND t.fk_fabricante = ${mysql.escape(fkEmpresa)};`;
+
+  var resultado = await database.executar(instrucaoSql);
+
+  return resultado.length > 0 ? resultado[0].hostname : null;
+}
 
 module.exports = {
   listarTorresComMineradora,
   verificarCodigoExistente,
   listarMineradoras,
   criarTorre,
-  buscarTorrePorId, 
+  buscarTorrePorId,
   atualizarTorre,
-  listarTorresPorUsuario  
+  listarTorresPorUsuario,
+  buscarHostnamePorTorre,
+  qtdTorresAtivas,
+  listarTorresDisponiveis
 };

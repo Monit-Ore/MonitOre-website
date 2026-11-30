@@ -1,4 +1,4 @@
-CREATE DATABASE monitore;
+CREATE DATABASE IF NOT EXISTS monitore;
 USE monitore;
 
 -- ============================================================
@@ -95,6 +95,7 @@ CREATE TABLE limite_alerta (
     fk_componente INT NOT NULL,
     atencao DECIMAL(10,2) NOT NULL,
     critico DECIMAL(10,2) NOT NULL,
+    limite_alerta_diario INT UNSIGNED NOT NULL DEFAULT 10,
 
     PRIMARY KEY (fk_pc_industrial, fk_componente),
 
@@ -104,8 +105,14 @@ CREATE TABLE limite_alerta (
 
     CONSTRAINT fk_limite_componente
         FOREIGN KEY (fk_componente)
-        REFERENCES componente(id_componente)
+        REFERENCES componente(id_componente),
+
+    CONSTRAINT chk_limite_alerta_diario
+        CHECK (limite_alerta_diario > 0)
 );
+
+-- Script para banco novo: a coluna já nasce na CREATE TABLE acima.
+-- Não há ALTER TABLE aqui para não quebrar uma instalação limpa no Docker.
 
 
 -- ============================================================
@@ -131,7 +138,7 @@ CREATE TABLE usuario (
         REFERENCES empresa(id_empresa),
 
     CONSTRAINT chk_cargo
-        CHECK (cargo IN ('Administrador', 'Operador'))
+        CHECK (cargo IN ('Administrador', 'Operador', 'Suporte'))
 );
 
 -- ============================================================
@@ -160,7 +167,7 @@ CREATE TABLE permissionamento (
 -- ============================================================
 
 -- ============================================================
--- FABRICANTE
+-- FABRICANTE (id_empresa = 1)
 -- ============================================================
 
 INSERT INTO empresa (
@@ -178,7 +185,8 @@ VALUES (
 
 
 -- ============================================================
--- 10 MINERADORAS / CLIENTES
+-- 5 MINERADORAS / CLIENTES
+-- 4 com torres cadastradas e 1 sem torre (Serra Verde).
 -- ============================================================
 
 INSERT INTO empresa (
@@ -203,64 +211,29 @@ VALUES
 ),
 
 (
+    'Anglo American Mineracao Brasil Ltda.',
+    '00000000000201',
+    'contato@anglo.com.br',
+    'Mineradora'
+),
+
+(
     'Samarco Mineracao S.A.',
-    '16628281000107',
-    'contato@samarco.com',
+    '00000000000202',
+    'contato@samarco.com.br',
     'Mineradora'
 ),
 
 (
-    'Anglo American Minerio de Ferro Brasil S.A.',
-    '02359572000359',
-    'contato@angloamerican.com',
-    'Mineradora'
-),
-
-(
-    'Gerdau Acos Longos S.A.',
-    '07682289000166',
-    'contato@gerdau.com',
-    'Mineradora'
-),
-
-(
-    'Mineracao Usiminas S.A.',
-    '12345678000190',
-    'contato@usiminas.com',
-    'Mineradora'
-),
-
-(
-    'Companhia Brasileira de Metalurgia e Mineracao',
-    '12345678000271',
-    'contato@cbmm.com',
-    'Mineradora'
-),
-
-(
-    'Nexa Recursos Minerais S.A.',
-    '12345678000352',
-    'contato@nexaresources.com',
-    'Mineradora'
-),
-
-(
-    'Mineracao Rio do Norte S.A.',
-    '12345678000433',
-    'contato@mrn.com.br',
-    'Mineradora'
-),
-
-(
-    'ArcelorMittal Brasil S.A.',
-    '12345678000514',
-    'contato@arcelormittal.com',
+    'Mineralacao Serra Verde S.A.',
+    '00000000000203',
+    'contato@serra-verde.com.br',
     'Mineradora'
 );
 
 
 -- ============================================================
--- ENDEREÇOS
+-- ENDEREÇOS (1 por torre)
 -- ============================================================
 
 INSERT INTO endereco (
@@ -317,7 +290,7 @@ VALUES
     '36420000',
     'Avenida Industrial',
     '1500',
-    'Unidade Gerdau',
+    'Distrito Industrial',
     'Distrito Industrial',
     'Ouro Branco',
     'Minas Gerais'
@@ -381,19 +354,13 @@ VALUES
 -- id_empresa = 1
 --
 -- Mineradoras:
--- Vale             = 2
--- CSN              = 3
--- Samarco          = 4
--- Anglo American   = 5
--- Gerdau           = 6
--- Usiminas         = 7
--- CBMM             = 8
--- Nexa             = 9
--- MRN              = 10
--- ArcelorMittal    = 11
+-- Vale        = 2  -> 3 torres
+-- CSN         = 3  -> 3 torres
+-- Anglo       = 4  -> 2 torres
+-- Samarco     = 5  -> 2 torres
+-- Serra Verde = 6  -> 0 torres
 --
--- 2 TORRES POR MINERADORA
--- TOTAL = 20 TORRES
+-- 10 TORRES NO TOTAL
 -- ============================================================
 
 INSERT INTO torre (
@@ -406,10 +373,10 @@ INSERT INTO torre (
 )
 VALUES
 
--- VALE
+-- VALE (3)
 (
     'Torre Vale 01',
-    'Torre-Vale-01',
+    'TORRE-VALE-01',
     1,
     1,
     1,
@@ -418,190 +385,96 @@ VALUES
 
 (
     'Torre Vale 02',
-    'Torre-Vale-02',
-    1,
-    1,
-    1,
-    2
-),
-
--- CSN
-(
-    'Torre CSN 01',
-    'Torre-CSN-01',
+    'TORRE-VALE-02',
     1,
     1,
     2,
+    2
+),
+
+(
+    'Torre Vale 03',
+    'TORRE-VALE-03',
+    1,
+    1,
+    3,
+    2
+),
+
+-- CSN (3)
+(
+    'Torre CSN 01',
+    'TORRE-CSN-01',
+    1,
+    1,
+    4,
     3
 ),
 
 (
     'Torre CSN 02',
-    'Torre-CSN-02',
+    'TORRE-CSN-02',
     1,
     1,
-    2,
+    5,
     3
 ),
 
--- SAMARCO
 (
-    'Torre Samarco 01',
-    'Torre-Samarco-01',
+    'Torre CSN 03',
+    'TORRE-CSN-03',
     1,
     1,
-    3,
-    4
+    6,
+    3
 ),
 
-(
-    'Torre Samarco 02',
-    'Torre-Samarco-02',
-    1,
-    1,
-    3,
-    4
-),
-
--- ANGLO AMERICAN
+-- ANGLO AMERICAN (2)
 (
     'Torre Anglo 01',
-    'Torre-Anglo-01',
+    'TORRE-ANGLO-01',
     1,
     1,
-    4,
-    5
+    7,
+    4
 ),
 
 (
     'Torre Anglo 02',
-    'Torre-Anglo-02',
+    'TORRE-ANGLO-02',
     1,
     1,
-    4,
+    8,
+    4
+),
+
+-- SAMARCO (2)
+(
+    'Torre Samarco 01',
+    'TORRE-SAMARCO-01',
+    1,
+    1,
+    9,
     5
 ),
 
--- GERDAU
 (
-    'Torre Gerdau 01',
-    'Torre-Gerdau-01',
-    1,
-    1,
-    5,
-    6
-),
-
-(
-    'Torre Gerdau 02',
-    'Torre-Gerdau-02',
-    1,
-    1,
-    5,
-    6
-),
-
--- USIMINAS
-(
-    'Torre Usiminas 01',
-    'Torre-Usiminas-01',
-    1,
-    1,
-    6,
-    7
-),
-
-(
-    'Torre Usiminas 02',
-    'Torre-Usiminas-02',
-    1,
-    1,
-    6,
-    7
-),
-
--- CBMM
-(
-    'Torre CBMM 01',
-    'Torre-CBMM-01',
-    1,
-    1,
-    7,
-    8
-),
-
-(
-    'Torre CBMM 02',
-    'Torre-CBMM-02',
-    1,
-    1,
-    7,
-    8
-),
-
--- NEXA
-(
-    'Torre Nexa 01',
-    'Torre-Nexa-01',
-    1,
-    1,
-    8,
-    9
-),
-
-(
-    'Torre Nexa 02',
-    'Torre-Nexa-02',
-    1,
-    1,
-    8,
-    9
-),
-
--- MRN
-(
-    'Torre MRN 01',
-    'Torre-MRN-01',
-    1,
-    1,
-    9,
-    10
-),
-
-(
-    'Torre MRN 02',
-    'Torre-MRN-02',
-    1,
-    1,
-    9,
-    10
-),
-
--- ARCELORMITTAL
-(
-    'Torre ArcelorMittal 01',
-    'Torre-ArcelorMittal-01',
+    'Torre Samarco 02',
+    'TORRE-SAMARCO-02',
     1,
     1,
     10,
-    11
-),
-
-(
-    'Torre ArcelorMittal 02',
-    'Torre-ArcelorMittal-02',
-    1,
-    1,
-    10,
-    11
+    5
 );
+
+-- SERRA VERDE (id_empresa = 6) fica sem torre de propósito.
 
 
 -- ============================================================
 -- PC INDUSTRIAL
 --
 -- 1 PC INDUSTRIAL PARA CADA TORRE
--- TOTAL = 20 PCS INDUSTRIAIS
+-- TOTAL = 10 PCS INDUSTRIAIS
 -- ============================================================
 
 INSERT INTO PC_Industrial (
@@ -613,6 +486,7 @@ INSERT INTO PC_Industrial (
 )
 VALUES
 
+-- VALE
 (
     'PC-INDUSTRIAL-000000000000000000000001',
     'PC-VALE-01',
@@ -631,15 +505,16 @@ VALUES
 
 (
     'PC-INDUSTRIAL-000000000000000000000003',
-    'PC-CSN-01',
+    'PC-VALE-03',
     'Ativo',
     3,
     '550e8400-e29b-41d4-a716-000000000003'
 ),
 
+-- CSN
 (
     'PC-INDUSTRIAL-000000000000000000000004',
-    'PC-CSN-02',
+    'PC-CSN-01',
     'Ativo',
     4,
     '550e8400-e29b-41d4-a716-000000000004'
@@ -647,7 +522,7 @@ VALUES
 
 (
     'PC-INDUSTRIAL-000000000000000000000005',
-    'PC-SAMARCO-01',
+    'PC-CSN-02',
     'Ativo',
     5,
     '550e8400-e29b-41d4-a716-000000000005'
@@ -655,12 +530,13 @@ VALUES
 
 (
     'PC-INDUSTRIAL-000000000000000000000006',
-    'PC-SAMARCO-02',
+    'PC-CSN-03',
     'Ativo',
     6,
     '550e8400-e29b-41d4-a716-000000000006'
 ),
 
+-- ANGLO AMERICAN
 (
     'PC-INDUSTRIAL-000000000000000000000007',
     'PC-ANGLO-01',
@@ -677,9 +553,10 @@ VALUES
     '550e8400-e29b-41d4-a716-000000000008'
 ),
 
+-- SAMARCO
 (
     'PC-INDUSTRIAL-000000000000000000000009',
-    'PC-GERDAU-01',
+    'PC-SAMARCO-01',
     'Ativo',
     9,
     '550e8400-e29b-41d4-a716-000000000009'
@@ -687,90 +564,10 @@ VALUES
 
 (
     'PC-INDUSTRIAL-000000000000000000000010',
-    'PC-GERDAU-02',
+    'PC-SAMARCO-02',
     'Ativo',
     10,
     '550e8400-e29b-41d4-a716-000000000010'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000011',
-    'PC-USIMINAS-01',
-    'Ativo',
-    11,
-    '550e8400-e29b-41d4-a716-000000000011'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000012',
-    'PC-USIMINAS-02',
-    'Ativo',
-    12,
-    '550e8400-e29b-41d4-a716-000000000012'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000013',
-    'PC-CBMM-01',
-    'Ativo',
-    13,
-    '550e8400-e29b-41d4-a716-000000000013'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000014',
-    'PC-CBMM-02',
-    'Ativo',
-    14,
-    '550e8400-e29b-41d4-a716-000000000014'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000015',
-    'PC-NEXA-01',
-    'Ativo',
-    15,
-    '550e8400-e29b-41d4-a716-000000000015'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000016',
-    'PC-NEXA-02',
-    'Ativo',
-    16,
-    '550e8400-e29b-41d4-a716-000000000016'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000017',
-    'PC-MRN-01',
-    'Ativo',
-    17,
-    '550e8400-e29b-41d4-a716-000000000017'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000018',
-    'PC-MRN-02',
-    'Ativo',
-    18,
-    '550e8400-e29b-41d4-a716-000000000018'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000019',
-    'PC-ARCELOR-01',
-    'Ativo',
-    19,
-    '550e8400-e29b-41d4-a716-000000000019'
-),
-
-(
-    'PC-INDUSTRIAL-000000000000000000000020',
-    'PC-ARCELOR-02',
-    'Ativo',
-    20,
-    '550e8400-e29b-41d4-a716-000000000020'
 );
 
 
@@ -789,119 +586,34 @@ VALUES
 
 -- ============================================================
 -- LIMITES DE ALERTA
+--
+-- 10 PCs x 3 componentes = 30 linhas.
+-- limite_alerta_diario = 10 para todos (origem da linha tracejada).
 -- ============================================================
 
 INSERT INTO limite_alerta (
     fk_pc_industrial,
     fk_componente,
     atencao,
-    critico
+    critico,
+    limite_alerta_diario
 )
-VALUES
-
--- PC 01
-(1, 1, 80.00, 90.00),
-(1, 2, 80.00, 90.00),
-(1, 3, 80.00, 90.00),
-
--- PC 02
-(2, 1, 80.00, 90.00),
-(2, 2, 80.00, 90.00),
-(2, 3, 80.00, 90.00),
-
--- PC 03
-(3, 1, 80.00, 90.00),
-(3, 2, 80.00, 90.00),
-(3, 3, 80.00, 90.00),
-
--- PC 04
-(4, 1, 80.00, 90.00),
-(4, 2, 80.00, 90.00),
-(4, 3, 80.00, 90.00),
-
--- PC 05
-(5, 1, 80.00, 90.00),
-(5, 2, 80.00, 90.00),
-(5, 3, 80.00, 90.00),
-
--- PC 06
-(6, 1, 80.00, 90.00),
-(6, 2, 80.00, 90.00),
-(6, 3, 80.00, 90.00),
-
--- PC 07
-(7, 1, 80.00, 90.00),
-(7, 2, 80.00, 90.00),
-(7, 3, 80.00, 90.00),
-
--- PC 08
-(8, 1, 80.00, 90.00),
-(8, 2, 80.00, 90.00),
-(8, 3, 80.00, 90.00),
-
--- PC 09
-(9, 1, 80.00, 90.00),
-(9, 2, 80.00, 90.00),
-(9, 3, 80.00, 90.00),
-
--- PC 10
-(10, 1, 80.00, 90.00),
-(10, 2, 80.00, 90.00),
-(10, 3, 80.00, 90.00),
-
--- PC 11
-(11, 1, 80.00, 90.00),
-(11, 2, 80.00, 90.00),
-(11, 3, 80.00, 90.00),
-
--- PC 12
-(12, 1, 80.00, 90.00),
-(12, 2, 80.00, 90.00),
-(12, 3, 80.00, 90.00),
-
--- PC 13
-(13, 1, 80.00, 90.00),
-(13, 2, 80.00, 90.00),
-(13, 3, 80.00, 90.00),
-
--- PC 14
-(14, 1, 80.00, 90.00),
-(14, 2, 80.00, 90.00),
-(14, 3, 80.00, 90.00),
-
--- PC 15
-(15, 1, 80.00, 90.00),
-(15, 2, 80.00, 90.00),
-(15, 3, 80.00, 90.00),
-
--- PC 16
-(16, 1, 80.00, 90.00),
-(16, 2, 80.00, 90.00),
-(16, 3, 80.00, 90.00),
-
--- PC 17
-(17, 1, 80.00, 90.00),
-(17, 2, 80.00, 90.00),
-(17, 3, 80.00, 90.00),
-
--- PC 18
-(18, 1, 80.00, 90.00),
-(18, 2, 80.00, 90.00),
-(18, 3, 80.00, 90.00),
-
--- PC 19
-(19, 1, 80.00, 90.00),
-(19, 2, 80.00, 90.00),
-(19, 3, 80.00, 90.00),
-
--- PC 20
-(20, 1, 80.00, 90.00),
-(20, 2, 80.00, 90.00),
-(20, 3, 80.00, 90.00);
+SELECT
+    pc.id_pc_industrial,
+    c.id_componente,
+    80.00,
+    90.00,
+    10
+FROM PC_Industrial pc
+CROSS JOIN componente c;
 
 
 -- ============================================================
 -- USUÁRIOS
+--
+-- Todos pertencem ao fabricante (id_empresa = 1).
+-- O cargo 'Suporte' é aceito pelo CHECK da tabela e existe neste seed
+-- (Emerson Leme), mas a tela personalizada dele não existe nesta branch.
 -- ============================================================
 
 INSERT INTO usuario (
@@ -922,8 +634,8 @@ VALUES
 -- ============================================================
 
 (
-    'Carlos Henrique Almeida',
-    'carlos.almeida@monitore.com.br',
+    'Igor Rodrigues',
+    'igor.rodrigues@monitore.com.br',
     '00000000001',
     '123456',
     '1990-05-15',
@@ -938,8 +650,8 @@ VALUES
 -- ============================================================
 
 (
-    'Mariana Souza Santos',
-    'mariana.santos@monitore.com.br',
+    'Raian Santos',
+    'raian.santos@monitore.com.br',
     '00000000002',
     '123456',
     '1995-03-22',
@@ -1007,61 +719,41 @@ VALUES
     '2026-09-26 09:00:00',
     1,
     'Operador'
+),
+
+-- ============================================================
+-- SUPORTE
+-- ============================================================
+
+
+
+(
+    'Emerson Leme',
+    'emerson.leme@monitore.com.br',
+    '00000000008',
+    '123456',
+    '1988-06-12',
+    '(11) 99999-1008',
+    '2026-09-26 09:05:00',
+    1,
+    'Suporte'
 );
 
 
 -- ============================================================
 -- PERMISSIONAMENTO
+--
+-- Usuários do fabricante enxergam todas as torres cadastradas.
+-- 8 usuários x 10 torres = 80 permissões.
 -- ============================================================
 
 INSERT INTO permissionamento (
     usuario_id_usuario,
     torre_id_torre
 )
-VALUES
-(1, 1),
-(1, 2),
-(1, 3),
-(1, 4),
-(1, 5),
-(1, 6),
-(1, 7),
-(1, 8),
-(1, 9),
-(1, 10),
-(1, 11),
-(1, 12),
-(1, 13),
-(1, 14),
-(1, 15),
-(1, 16),
-(1, 17),
-(1, 18),
-(1, 19),
-(1, 20),
-
-(2, 1),
-(2, 2),
-(2, 3),
-(2, 4),
-
-(3, 5),
-(3, 6),
-(3, 7),
-(3, 8),
-
-(4, 9),
-(4, 10),
-(4, 11),
-
-(5, 12),
-(5, 13),
-(5, 14),
-
-(6, 15),
-(6, 16),
-(6, 17),
-
-(7, 18),
-(7, 19),
-(7, 20);
+SELECT
+    u.id_usuario,
+    t.id_torre
+FROM usuario u
+CROSS JOIN torre t
+WHERE u.fk_empresa = 1;

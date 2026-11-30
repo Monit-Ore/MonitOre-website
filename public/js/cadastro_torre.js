@@ -132,6 +132,7 @@ function adicionarMetrica() {
   const fkComponente = Number(selectComponente.value);
   const alertaCritico = Number(document.getElementById("alerta_critico_ipt").value);
   const alertaAtencao = Number(document.getElementById("alerta_atencao_ipt").value);
+  const limiteAlertaDiario = Number(document.getElementById("limite_alerta_diario_ipt").value);
 
   if (!fkComponente) {
     alert("Selecione um componente.");
@@ -145,6 +146,11 @@ function adicionarMetrica() {
 
   if (!alertaAtencao || alertaAtencao <= 0 || alertaAtencao > 100) {
     alert("Informe uma porcentagem válida (1 a 100) para o Alerta Atenção.");
+    return;
+  }
+
+  if (!Number.isInteger(limiteAlertaDiario) || limiteAlertaDiario < 1) {
+    alert("Informe um limite de alertas diários válido (maior que zero).");
     return;
   }
 
@@ -162,6 +168,7 @@ function adicionarMetrica() {
     fk_componente: fkComponente,
     alerta_critico: alertaCritico,
     alerta_atencao: alertaAtencao,
+    limite_alerta_diario: limiteAlertaDiario,
     nome: componente.nome,
   });
 
@@ -170,6 +177,7 @@ function adicionarMetrica() {
   selectComponente.value = "";
   document.getElementById("alerta_critico_ipt").value = "";
   document.getElementById("alerta_atencao_ipt").value = "";
+  document.getElementById("limite_alerta_diario_ipt").value = "";
 }
 
 function renderizarMetricas() {
@@ -184,6 +192,7 @@ function renderizarMetricas() {
       <span class="metrica-nome">${tituloMetrica(metrica.nome)}</span>
       <span class="metrica-valor">${metrica.alerta_critico}%</span>
       <span class="metrica-valor">${metrica.alerta_atencao}%</span>
+      <span class="metrica-valor">Diário: ${metrica.limite_alerta_diario}</span>
       <button type="button" class="btn-remover-metrica" data-indice="${indice}">
         <i class="fa-solid fa-trash"></i>
       </button>
@@ -198,15 +207,6 @@ function renderizarMetricas() {
       renderizarMetricas();
     });
   });
-}
-
-function tituloMetrica(nomeComponente) {
-  const rotulos = {
-    CPU: "Porcentagem CPU",
-    RAM: "Uso da Memória RAM",
-    Disco: "Disponibilidade do Disco",
-  };
-  return rotulos[nomeComponente] || nomeComponente;
 }
 
 async function salvarTorre(evento) {
@@ -235,10 +235,11 @@ async function salvarTorre(evento) {
       numero: document.getElementById("numero_ipt").value,
       complemento: document.getElementById("complemento_ipt").value,
     },
-    componentes: metricasAdicionadas.map(({ fk_componente, alerta_critico, alerta_atencao }) => ({
+    componentes: metricasAdicionadas.map(({ fk_componente, alerta_critico, alerta_atencao, limite_alerta_diario }) => ({
       fk_componente,
       alerta_critico,
-      alerta_atencao
+      alerta_atencao,
+      limite_alerta_diario
     }
   )),
   };
@@ -267,50 +268,6 @@ async function salvarTorre(evento) {
   }
 }
 
-function ativarMenu(idAtivo) {
-  document.querySelectorAll(".menu_navegacao .item_menu").forEach((item) => {
-    item.classList.toggle("ativo", item.id === idAtivo);
-  });
-}
-
-function ativarTorres() {
-  ativarMenu("torres");
-}
-
-function ativarUsuarios() {
-  ativarMenu("usuarios");
-}
-
-function ativarCargos() {
-  ativarMenu("cargos");
-}
-
-function ativarAlertas() {
-  ativarMenu("alertas");
-}
-
-function ativarManual() {
-  ativarMenu("manual");
-}
-
-function ativarPerfil() {
-  ativarMenu("perfil");
-}
-
-function carregarUsuarioMenu() {
-  const nomeUsuario = sessionStorage.getItem("NOME_USUARIO");
-  if (!nomeUsuario) {
-    return;
-  }
-  nome_usuario.textContent = nomeUsuario;
-
-  const cargoUsuario = sessionStorage.getItem("CARGO_USUARIO");
-  if (!cargoUsuario) {
-    return;
-  }
-  cargo_usuario.textContent = cargoUsuario;
-}
-
 function carregarIniciais() {
   const nomeUsuario = sessionStorage.getItem("NOME_USUARIO");
   const iniciais = [];
@@ -333,12 +290,6 @@ function carregarIniciais() {
 document.addEventListener("DOMContentLoaded", () => {
   carregarUsuarioMenu();
   carregarIniciais();
-  const botaoMenu = document.querySelector(".btn-notificacao");
-
-  botaoMenu?.addEventListener("click", () =>
-    document.body.classList.toggle("menu-aberto"),
-  );
-
   document.getElementById("botao_sair")?.addEventListener("click", () => {
     sessionStorage.clear();
     window.location.href = "./login.html";

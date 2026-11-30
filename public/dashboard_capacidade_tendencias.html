@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonitOre | Panorama Operacional</title>
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/dashboard_capacidade_tendencias.css" />
+  <script src="./js/global.js" defer></script>
+  <link rel="icon" href="./imgs/favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="./js/permissao.js" defer></script>
+  <!-- defer executa após o HTML ser lido, na ordem: constantes/validação antes da tela. -->
+  <script src="./js/dashboard_capacidade_dados.js" defer></script>
+  <script src="./js/dashboard_capacidade_tendencias.js" defer></script>
+</head>
+<body class="container_responsivo" data-permissao-pagina="dashboard-capacidade">
+
+  <aside class="navegacao" id="navegacao">
+    <div class="logo_navegacao">
+      <img src="./imgs/LogoHeader.svg" alt="Monitore" />
+      <img class="logo-reduzida" src="./imgs/logo-sidebar.svg" alt="" aria-hidden="true" />
+    </div>
+
+    <nav class="menu_navegacao" data-menu-compartilhado aria-label="Menu principal"></nav>
+    <script src="./js/sidebar-menu.js"></script>
+
+    <div class="rodape_navegacao">
+      <a href="./meu_perfil.html" class="usuario_navegacao" id="usuario_logado">
+        <span class="avatar_usuario" id="avatar_usuario" aria-hidden="true">US</span>
+
+        <span class="info_usuario">
+          <span class="nome_usuario" id="nome_usuario">Carregando...</span>
+          <span class="cargo_usuario" id="cargo_usuario"></span>
+        </span>
+
+        <i class="fa-solid fa-chevron-right icone_menu" aria-hidden="true"></i>
+      </a>
+
+      <button class="botao_sair" id="botao_sair" type="button">
+        <i class="fa-solid fa-right-from-bracket icone_menu" aria-hidden="true"></i>
+        <span>Sair</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="conteudo_layout">
+    <header class="header_dashboard">
+      <button class="botao_menu alternar-menu" data-menu-toggle type="button" aria-label="Alternar menu lateral" aria-controls="navegacao" aria-expanded="false">
+        <i class="fa-solid fa-bars icone-menu" aria-hidden="true"></i>
+      </button>
+      <div class="titulo_com_icone">
+        <div>
+          <h1>Panorama Operacional</h1>
+          <p>Análise de capacidade e tendências das torres</p>
+          <p class="atualizacao_dados">Última atualização dos dados <time id="ultima-atualizacao"></time></p>
+        </div>
+      </div>
+    </header>
+
+    <div id="dados-dashboard">
+      <p id="estado-dashboard" class="estado_dashboard" role="status">Carregando dados…</p>
+
+      <!-- Os três KPIs são preenchidos pelo JS contando torres em cada grupo. -->
+      <section aria-label="Indicadores operacionais">
+        <div class="controle_kpis">
+          <button type="button" id="alternar-kpis" aria-controls="indicadores-operacionais" aria-expanded="true">Ocultar KPIs</button>
+        </div>
+        <div class="indicadores_operacionais" id="indicadores-operacionais">
+          <div id="mapa-torres" class="cards_situacao"></div>
+        </div>
+      </section>
+
+      <div class="visao_operacional">
+        <section class="card_painel" aria-labelledby="titulo-prioridades">
+          <div class="cabecalho_prioridades">
+            <div class="painel_header">
+              <i class="fa-solid fa-bullseye icone_painel" aria-hidden="true"></i>
+              <div>
+                <h2 id="titulo-prioridades">Análise de Riscos e Prioridades</h2>
+                <small>Componentes que exigem acompanhamento atual ou preventivo nos próximos 15 dias.</small>
+              </div>
+            </div>
+            <label class="filtro_select" for="filtro-situacao">
+              <span>Situação</span>
+              <select id="filtro-situacao" aria-controls="tabela-prioridades">
+                <option value="todas">Todas as prioridades</option>
+                <option value="critico">Crítico agora</option>
+                <option value="atencao">Atenção agora</option>
+                <option value="critico_previsto">Crítico previsto</option>
+                <option value="atencao_prevista">Atenção prevista</option>
+                <option value="crescimento">Crescimento preocupante</option>
+                <option value="pressao">Sob pressão</option>
+              </select>
+            </label>
+          </div>
+          <div class="tabela_responsiva" id="regiao-prioridades" tabindex="0" role="region" aria-labelledby="titulo-prioridades">
+            <!-- Cada linha representa um componente de um PC. Variação e previsões vêm da Gold. -->
+            <table class="tabela_custom tabela_prioridades" id="tabela-prioridades">
+              <thead>
+                <tr>
+                  <th scope="col">Torre / Recurso</th>
+                  <th scope="col" title="Média da semana atual menos a média das quatro semanas anteriores">Alta ou queda do consumo (p.p.)</th>
+                  <th scope="col">Limites</th>
+                  <th scope="col">Situação atual</th>
+                  <th scope="col">Previsão em até 15 dias</th>
+                </tr>
+              </thead>
+              <tbody id="lista-prioridades"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

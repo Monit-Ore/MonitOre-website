@@ -5,6 +5,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
+MonitOre-python
+# O .dockerignore deve versionar junto com o Dockerfile (ele impede que .env* entre no build).
+!.dockerignore
+AGENTS.md
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
@@ -83,6 +87,7 @@ out
 dist
 .output
 
+
 # Gatsby files
 .cache/
 # Comment in the public line in if your project uses Gatsby and not Next.js
@@ -146,3 +151,11 @@ vite.config.ts.timestamp-*
 .DS_Store
 public/.DS_Store
 public/imgs/.DS_Store
+
+# Dados simulados locais da dashboard (a fonte real é o S3 via backend).
+public/dados/
+
+gold
+documentos
+# Contexto local do projeto
+/CONTEXTO-MONITORE-EXPORTAR.md
