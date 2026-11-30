@@ -38,7 +38,7 @@ function validarPeriodo(inicio, fim) {
 
 function caminhoJar() {
   return process.env.RELATORIO_JAR ||
-    path.resolve(__dirname, "..", "..", "..", "MonitOre-Java-Relatorios", "target", "MonitOre-Relatorios.jar");
+    path.resolve(__dirname, "..", "..", "MonitOre-Relatorios.jar");
 }
 
 function comandoJava() {

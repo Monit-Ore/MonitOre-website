@@ -331,7 +331,7 @@ async function qtdTorresAtivas(idUsuario, mineradora) {
     FROM torre t
     JOIN empresa e ON t.fk_mineradora = e.id_empresa
     JOIN permissionamento p ON p.torre_id_torre = t.id_torre
-    JOIN pc_industrial pc ON pc.fk_torre = t.id_torre
+    JOIN PC_Industrial pc ON pc.fk_torre = t.id_torre
     WHERE p.usuario_id_usuario = ${idUsuario}
       ${filtroMineradora};
   `

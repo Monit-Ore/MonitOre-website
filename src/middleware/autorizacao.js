@@ -6,8 +6,15 @@ const publicas = new Set([
   "/equipe.html",
   "/login.html",
 ]);
-const destino = (cargo) =>
-  cargo === "Suporte" ? "/dashboard-suporte.html" : "/selecao_torre.html";
+const destino = (cargo) => {
+  if (cargo === "Suporte") {
+    return "/dashboard-suporte.html";
+  } else if (cargo === "Administrador") {
+    return "/dashboard_capacidade_tendencias.html";
+  } else if (cargo === "Operador") {
+    return "/selecao_torre.html";
+  }
+};
 
 async function protegerAcesso(req, res, next) {
   let rota;

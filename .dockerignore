@@ -1,11 +1,21 @@
-node_modules
-.git
-.env
-.env.*
-.aws
+# Enviar somente os arquivos necessários para executar a aplicação.
+**
+!package.json
+!package-lock.json
+!MonitOre-Relatorios.jar
+!app.js
+!src/
+!src/**
+!public/
+!public/**
+
+# Excluir configurações locais e credenciais, inclusive em subdiretórios.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
 **/.aws
-logs
-*.log
-coverage
-test
-tests
+**/.aws/**
+**/node_modules
+**/.DS_Store
+src/database/*.sql

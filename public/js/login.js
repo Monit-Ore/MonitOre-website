@@ -150,8 +150,15 @@ function salvarDadosUsuario(usuario) {
 function redirecionarUsuario() {
   aguardar();
   setTimeout(function () {
-      window.location.href = sessionStorage.getItem("CARGO_USUARIO") === "Suporte"
-        ? "./dashboard-suporte.html" : "./selecao_torre.html";
+    if (sessionStorage.getItem("CARGO_USUARIO") === "Suporte") {
+      window.location.href = "./dashboard-suporte.html";
+    } else if (sessionStorage.getItem("CARGO_USUARIO") === "Administrador") {
+      window.location.href = "./dashboard_capacidade_tendencias.html";
+    } else if (sessionStorage.getItem("CARGO_USUARIO") === "Operador") {
+      window.location.href = "./selecao_torre.html";
+    }
+      // window.location.href = sessionStorage.getItem("CARGO_USUARIO") === "Suporte"
+      //   ? "./dashboard-suporte.html" : "./selecao_torre.html";
   }, 2000);
 }
 
