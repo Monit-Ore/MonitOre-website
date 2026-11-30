@@ -809,7 +809,7 @@ function renderizarGraficos(recurso) {
           tension: 0.3
         },
         {
-          label: "Projeção Beeling",
+          label: "Projeção",
           data: serie.projecao || [],
           borderColor: temaGraficoDashboard.destaque,
           backgroundColor: temaGraficoDashboard.destaque,
