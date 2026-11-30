@@ -94,15 +94,6 @@
       <!-- Barra de Filtros e Ações -->
       <section class="barra_filtros" aria-label="Filtros da análise preditiva">
         <div class="grupo_filtro">
-          <label for="filtro_historico">Histórico analisado</label>
-          <select id="filtro_historico">
-            <option value="24h" selected>Últimas 24 horas</option>
-            <option value="12h">Últimas 12 horas</option>
-            <option value="6h">Últimas 6 horas</option>
-          </select>
-        </div>
-
-        <div class="grupo_filtro">
           <span class="rotulo_filtro">Horizonte de projeção</span>
           <div class="segmented_control" role="group" aria-label="Horizonte de projeção">
             <button type="button" class="btn_horizonte" data-horizonte="2h">2h</button>
@@ -329,10 +320,6 @@
             </div>
 
             <div class="controles_tabela">
-              <div class="campo_busca_tabela">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="busca_processo" placeholder="Buscar processo ou aplicação" />
-              </div>
               <select id="ordenacao_processos" aria-label="Ordenar processos">
                 <option value="cpu" selected>Maior consumo de CPU</option>
                 <option value="ram">Maior consumo de RAM</option>
@@ -352,7 +339,6 @@
                   <th>RAM</th>
                   <th>I/O DISCO</th>
                   <th>TENDÊNCIA</th>
-                  <th>ANÁLISE</th>
                 </tr>
               </thead>
               <tbody id="corpo_tabela_processos"></tbody>

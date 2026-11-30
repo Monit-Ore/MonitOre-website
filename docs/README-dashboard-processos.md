@@ -91,13 +91,13 @@ Os limites de alerta vêm do MySQL. Se não houver limites cadastrados, o backen
 
 ### Filtros e atualização
 
-- **Histórico analisado:** 24h, 12h ou 6h. Controla os KPIs de histórico e os buckets usados no gráfico e na contagem de processos.
+- **Histórico:** fixo nas últimas 24 horas; o seletor de período foi removido. Esse histórico continua sendo usado internamente nos KPIs, gráficos e previsão.
 - **Horizonte de projeção:** 2h, 6h ou 24h. Controla até onde CPU, RAM e disco são projetados.
 - **Atualizar:** solicita novamente os dados da torre selecionada.
 - **Atualização automática:** ocorre a cada 30 segundos enquanto a aba está visível; ao retornar para a aba, os dados também são recarregados.
 - **Configurar limites:** abre a tela de alteração da torre selecionada.
 
-Alterar o recurso nas abas CPU/RAM/Disco apenas troca a série exibida: não faz outra chamada à API. Alterar a torre, o histórico ou o horizonte solicita novos dados.
+Alterar o recurso nas abas CPU/RAM/Disco apenas troca a série exibida: não faz outra chamada à API. Alterar a torre ou o horizonte solicita novos dados.
 
 ### Indicadores atuais
 
@@ -116,11 +116,10 @@ Os números de processos do cartão vêm do total de hardware. A tabela abaixo v
 
 - O gráfico **Processos ativos** usa as contagens históricas de `qtdProcessos` da telemetria de hardware. Ele não extrapola essa quantidade para o futuro.
 - A tabela agrupa as leituras mais recentes de processos em quatro grupos: MySQL, Java, Containers Docker e Demais processos.
-- As colunas incluem instâncias, CPU, RAM, I/O de disco (quando fornecido pela captura), tendência e ação de análise.
+- As colunas incluem instâncias, CPU, RAM, I/O de disco (quando fornecido pela captura) e tendência.
 - A tendência compara o consumo médio de CPU entre as duas metades das rodadas disponíveis: variação acima de 10% é crescimento; abaixo de -10% é queda; caso contrário, é estável. É uma comparação histórica, não uma previsão.
-- A busca da tabela filtra por nome ou descrição. O seletor de ordenação organiza por CPU, RAM ou I/O de disco.
-- **Analisar** preenche a busca com o grupo escolhido.
-- A contagem total de instâncias no subtítulo representa o PC completo e não deve diminuir quando a tabela é filtrada.
+- A busca da tabela foi removida. O seletor de ordenação organiza por CPU, RAM ou I/O de disco.
+- A contagem total de instâncias no subtítulo representa o PC completo e não muda quando a tabela é ordenada.
 
 O pacote de tratamento unificado atualmente mantém por padrão até 24 horas de hardware e até 6 horas de processos, com amostragem de processos a cada aproximadamente 5 minutos. Esses parâmetros podem ser configurados no tratamento.
 

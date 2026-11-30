@@ -939,19 +939,9 @@ function renderizarTabelaProcessos() {
   if (!corpo) return;
 
   const listaProcessos = (estado.dados && estado.dados.processos) || [];
-  const termoBusca = (document.getElementById("busca_processo")?.value || "").trim().toLowerCase();
   const criterioOrdenacao = document.getElementById("ordenacao_processos")?.value || "cpu";
 
-  // Filtra por nome do processo ou por descrição (do backend ou meta local)
-  const filtrados = listaProcessos.filter((proc) => {
-    if (!termoBusca) return true;
-    const nome = (proc.nome || "").toLowerCase();
-    const descBackend = (proc.descricao || "").toLowerCase();
-    const meta = obterMetaProcesso(proc.nome);
-    return nome.includes(termoBusca)
-      || descBackend.includes(termoBusca)
-      || meta.descricao.toLowerCase().includes(termoBusca);
-  });
+  const filtrados = [...listaProcessos];
 
   // Ordenação: cpu (padrão), ram ou disco
   filtrados.sort((a, b) => {
@@ -986,11 +976,11 @@ function renderizarTabelaProcessos() {
   if (filtrados.length === 0) {
     const trVazia = document.createElement("tr");
     const tdVazia = document.createElement("td");
-    tdVazia.colSpan = 8;
+    tdVazia.colSpan = 7;
     tdVazia.style.textAlign = "center";
     tdVazia.style.color = temaGraficoDashboard.secundario;
     tdVazia.style.padding = "24px";
-    tdVazia.textContent = "Nenhum processo encontrado para os crit\u00e9rios informados.";
+    tdVazia.textContent = "Nenhum grupo de processo dispon\u00edvel.";
     trVazia.appendChild(tdVazia);
     corpo.appendChild(trVazia);
     return;
@@ -1060,27 +1050,7 @@ function renderizarTabelaProcessos() {
       : "\u2192 Est\u00e1vel";
     tdTend.appendChild(spanTend);
 
-    // Coluna 8: Ação / Análise com addEventListener
-    const tdAcao = document.createElement("td");
-    const btnAnalisar = document.createElement("button");
-    btnAnalisar.type = "button";
-    btnAnalisar.className = "link_analisar";
-
-    const spanBtn = document.createElement("span");
-    spanBtn.textContent = "Analisar";
-    const iconeSeta = document.createElement("i");
-    iconeSeta.className = "fa-solid fa-arrow-right";
-
-    btnAnalisar.appendChild(spanBtn);
-    btnAnalisar.appendChild(iconeSeta);
-
-    btnAnalisar.addEventListener("click", () => {
-      focarProcesso(proc.nome);
-    });
-
-    tdAcao.appendChild(btnAnalisar);
-
-    // Ordem: nome, descrição, instâncias, CPU, RAM, I/O DISCO, tendência, ação
+    // Ordem: nome, descrição, instâncias, CPU, RAM, I/O DISCO, tendência
     tr.appendChild(tdNome);
     tr.appendChild(tdDesc);
     tr.appendChild(tdInst);
@@ -1088,18 +1058,9 @@ function renderizarTabelaProcessos() {
     tr.appendChild(tdRam);
     tr.appendChild(tdDisco);
     tr.appendChild(tdTend);
-    tr.appendChild(tdAcao);
 
     corpo.appendChild(tr);
   });
-}
-
-function focarProcesso(nomeProcesso) {
-  const campoBusca = document.getElementById("busca_processo");
-  if (campoBusca) {
-    campoBusca.value = nomeProcesso;
-    renderizarTabelaProcessos();
-  }
 }
 
 // ==========================================
@@ -1155,16 +1116,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  // Filtro de Histórico (24h / 12h / 6h)
-  document.getElementById("filtro_historico")?.addEventListener("change", (e) => {
-    estado.historico = e.target.value;
-    const legendaKpis = document.getElementById("legenda_kpis_historico");
-    if (legendaKpis) {
-      legendaKpis.textContent = `Medições reais · últimas ${estado.historico}`;
-    }
-    carregarDados();
-  });
-
   // Botões de Horizonte de Projeção (2h / 6h / 24h)
   document.querySelectorAll(".btn_horizonte").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1190,8 +1141,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
-  // Busca e ordenação na tabela de processos
-  document.getElementById("busca_processo")?.addEventListener("input", renderizarTabelaProcessos);
+  // Ordenação na tabela de processos
   document.getElementById("ordenacao_processos")?.addEventListener("change", renderizarTabelaProcessos);
 
   // Botão atualizar manual
