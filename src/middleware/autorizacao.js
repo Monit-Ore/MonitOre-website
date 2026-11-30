@@ -71,6 +71,7 @@ async function protegerAcesso(req, res, next) {
     if (rota === "/dashboard-gerente.html")
       return negar(403, "Esta dashboard foi removida da navegação.", cargo);
     const paginasAdministrador = new Set([
+      "/dashboard-mineradoras.html",
       "/dashboard_capacidade_tendencias.html",
       "/dashboard_proc_geral.html", "/cadastro_mineradora.html",
       "/visualizacao_usuarios.html", "/editar_usuario.html", "/cadastro.html",
@@ -78,6 +79,7 @@ async function protegerAcesso(req, res, next) {
     ]);
     if (cargo !== "Administrador" && (
       paginasAdministrador.has(rota) ||
+      rota === "/dashboard/mineradoras" ||
       rota === "/dashboard/capacidade" ||
       rota === "/dashboard/visao-executiva" ||
       /^\/dashboard-processos(\/|$)/.test(rota)

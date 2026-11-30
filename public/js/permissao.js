@@ -13,7 +13,6 @@ const permissoes = {
     ],
 
     operador: [
-        "dashboard-mineradoras",
         "torres",
         "dashboard-torre",
         "visualizacao_torre"

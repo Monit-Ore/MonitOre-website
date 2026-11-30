@@ -96,7 +96,6 @@ async function obterDadosPreditiva(req, res) {
 
     var leiturasHardware = dadosGold.dados.hardware;
     var leiturasProcessos = dadosGold.dados.processos || [];
-    var intervaloSegundos = dadosGold.intervaloSegundos || 60;
 
     // 6. Agrupamento temporal e consolidação de KPIs
     var cfgJanela = agregacaoService.obterConfiguracaoJanela(historico, horizonte);
@@ -124,14 +123,9 @@ async function obterDadosPreditiva(req, res) {
       ? resumo.ultimaLeitura.dataHora
       : new Date(resumo.ultimaLeitura.dataHora);
 
-    // 7. Avaliação de frescor da telemetria e status operacional
-    var agoraMs = Date.now();
-    var idadeTelemetriaSegundos = Math.max(0, Math.floor((agoraMs - ultimaDataHora.getTime()) / 1000));
-    var limiteDefasagemSegundos = Math.max(3 * intervaloSegundos, 180);
-    var dadosDefasados = idadeTelemetriaSegundos > limiteDefasagemSegundos;
-
+    // 7. Status da torre conforme o cadastro operacional
     var statusOperacionalAtivo = String(torre.status_operacional || "").trim().toLowerCase() === "ativo";
-    var torreOnline = statusOperacionalAtivo && !dadosDefasados;
+    var torreOnline = statusOperacionalAtivo;
 
     // 8. Geração de previsões e faixas preditivas (CPU, RAM, DISCO)
     var previsaoCpu = previsaoService.gerarProjecaoEResultados({
@@ -192,9 +186,6 @@ async function obterDadosPreditiva(req, res) {
         ultimaTelemetria: ultimaDataHora.toISOString(),
         online: torreOnline
       },
-      dadosDefasados: dadosDefasados,
-      idadeTelemetriaSegundos: idadeTelemetriaSegundos,
-      limiteDefasagemSegundos: limiteDefasagemSegundos,
       indiceAgora: previsaoCpu.indiceAgora,
       kpis: {
         processos: {
